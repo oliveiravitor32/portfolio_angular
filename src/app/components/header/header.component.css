@@ -1,71 +1,137 @@
-.header {
-	font-family: var(--font-family-ui);
-	width: 100%;
-	height: var(--header-height);
-	/* fundo principal com 80% de opacidade; o texto continua opaco */
-	background-color: color-mix(in srgb, var(--bg-primary) 80%, transparent);
-	backdrop-filter: blur(8px);
-	border-bottom: 1px solid var(--border);
-	position: fixed;
+:host {
+	display: block;
+	position: sticky;
 	top: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	z-index: 10;
+	z-index: 50;
 }
 
-.header__navbar {
-	width: var(--max-body-width);
-	padding: 0 1.2rem;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+.topo {
+	position: relative;
+	background: var(--bg);
+	border-bottom: 1px solid var(--line);
 }
 
-.header__links-wrapper {
-	display: flex;
-	align-items: center;
-	gap: 1.5rem;
-}
-
-.header__link {
-	color: var(--text-secondary);
-	font-size: var(--font-size-body);
-	font-weight: 300;
-	transition: color var(--transition-speed) var(--transition-timing);
-}
-
-.header__link:hover {
-	color: var(--text-primary);
-}
-
-.header__mobile-menu {
-	background-color: transparent;
-	border: none;
-	display: none;
-}
-
-@media screen and (max-width: 768px) {
-	.header__navbar {
-		padding: 0 1.7rem;
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+	.topo {
+		background: color-mix(in srgb, var(--bg) 88%, transparent);
+		backdrop-filter: saturate(140%) blur(8px);
+		-webkit-backdrop-filter: saturate(140%) blur(8px);
 	}
 }
 
-/* redes sociais e tema no fim do header; o espaço entre os dois grupos é
-   1.5x o espaço entre os ícones */
-.header__actions {
-	--social-gap: 1rem;
+.topo__in {
 	display: flex;
 	align-items: center;
-	gap: calc(var(--social-gap) * 1.5);
+	gap: var(--s-4);
+	height: var(--topo-altura);
 }
 
-.header__social ::ng-deep .social-links {
-	gap: var(--social-gap);
+.marca {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s-3);
+	min-width: 0;
 }
 
-.header__social ::ng-deep .social-links__icon {
+.marca__icone {
+	display: grid;
+	grid-template-columns: repeat(4, 4px);
+	gap: 3px;
+	height: 22px;
+	align-items: end;
+	flex: none;
+}
+
+.marca__icone i {
 	display: block;
-	width: 1.25rem;
-	height: 1.25rem;
+	width: 4px;
+	height: 100%;
+	background: var(--text);
+	border-radius: 1px;
+	opacity: 0.25;
+}
+
+.marca__icone i:nth-child(3) {
+	opacity: 1;
+	background: var(--accent);
+	height: 55%;
+}
+
+.marca__nome {
+	font-family: var(--f-display);
+	font-stretch: 112%;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.nav {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: var(--s-1);
+}
+
+.nav a {
+	font-size: var(--t-sm);
+	font-weight: 500;
+	color: var(--text-2);
+	padding: var(--s-2) var(--s-3);
+	border-radius: var(--raio);
+}
+
+.nav a:hover {
+	color: var(--text);
+	background: var(--bg-2);
+}
+
+.acoes {
+	display: flex;
+	align-items: center;
+	gap: var(--s-2);
+	flex: none;
+}
+
+.menu-btn {
+	display: none;
+}
+
+@media (max-width: 759px) {
+	.nav {
+		display: none;
+	}
+
+	.nav.aberto {
+		display: grid;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background: var(--bg);
+		border-bottom: 1px solid var(--line);
+		padding: var(--s-3) var(--s-5) var(--s-4);
+	}
+
+	.nav.aberto a {
+		padding: var(--s-3);
+		font-size: var(--t-md);
+		min-height: 44px;
+	}
+
+	.menu-btn {
+		display: inline-grid;
+	}
+
+	.acoes {
+		margin-left: auto;
+	}
+
+	.btn--cv {
+		display: none;
+	}
+}
+
+@media print {
+	:host {
+		display: none;
+	}
 }

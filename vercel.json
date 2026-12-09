@@ -1,0 +1,21 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"buildCommand": "npx ng build && node scripts/copiar-404.mjs",
+	"outputDirectory": "dist/portfolio/browser",
+	"cleanUrls": true,
+	"trailingSlash": false,
+	"redirects": [
+		{ "source": "/atividades", "destination": "/eventos", "permanent": true },
+		{ "source": "/atividades/:slug", "destination": "/eventos/:slug", "permanent": true }
+	],
+	"headers": [
+		{
+			"source": "/(.*)-([A-Z0-9]{8})\\.(js|css)",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+		},
+		{
+			"source": "/assets/(.*)",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+		}
+	]
+}

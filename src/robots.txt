@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://angular-portfolio-oliveiravitor32.vercel.app/sitemap.xml

@@ -39,9 +39,19 @@
 }
 
 .project__title {
-	font-size: var(--font-size-title);
-	line-height: 1.25;
-	color: var(--text-primary);
+	font-size: var(--t-2xl);
+	line-height: 1.15;
+	color: var(--text);
+}
+
+.project__proof {
+	color: var(--text);
+	font-weight: 500;
+}
+
+.project__team {
+	font-size: var(--t-sm);
+	color: var(--text-2);
 }
 
 .project__tags {
@@ -50,9 +60,7 @@
 }
 
 .project__meta {
-	font-size: var(--font-size-description);
-	font-style: italic;
-	color: var(--text-secondary);
+	color: var(--muted);
 }
 
 .project__links {
@@ -69,7 +77,7 @@
 	font-weight: var(--font-weight-bold);
 	color: var(--text-primary);
 	border: 1px solid var(--border);
-	border-radius: 6px;
+	border-radius: var(--raio);
 	transition: border-color var(--transition-speed) var(--transition-timing);
 }
 
@@ -84,7 +92,7 @@
 	cursor: zoom-in;
 	background: var(--bg-secondary);
 	border: 1px solid var(--border);
-	border-radius: 6px;
+	border-radius: var(--raio);
 }
 
 .project__cover-image {
@@ -108,7 +116,7 @@
 	font-weight: var(--font-weight-bold);
 	color: var(--text-primary);
 	background-color: color-mix(in srgb, var(--bg-primary) 80%, transparent);
-	border-radius: 6px;
+	border-radius: var(--raio);
 }
 
 .project__status {
@@ -147,33 +155,34 @@
 	margin-top: var(--sp-5);
 }
 
-.readme ::ng-deep h1,
+/* os títulos do README chegam rebaixados um nível (h1→h2...) */
 .readme ::ng-deep h2,
 .readme ::ng-deep h3,
-.readme ::ng-deep h4 {
+.readme ::ng-deep h4,
+.readme ::ng-deep h5 {
 	line-height: 1.3;
 	scroll-margin-top: calc(var(--header-height) + var(--sp-6));
 }
 
-.readme ::ng-deep h1,
-.readme ::ng-deep h2 {
+.readme ::ng-deep h2,
+.readme ::ng-deep h3 {
 	margin-top: var(--sp-10, 2.5rem);
 	padding-bottom: var(--sp-3);
 	font-size: var(--font-size-section);
 	border-bottom: 1px solid var(--border);
 }
 
-.readme ::ng-deep > h1:first-child,
-.readme ::ng-deep > h2:first-child {
+.readme ::ng-deep > h2:first-child,
+.readme ::ng-deep > h3:first-child {
 	margin-top: 0;
 }
 
-.readme ::ng-deep h3 {
+.readme ::ng-deep h4 {
 	margin-top: var(--sp-8);
 	font-size: var(--font-size-section);
 }
 
-.readme ::ng-deep h4 {
+.readme ::ng-deep h5 {
 	font-size: var(--font-size-body);
 }
 
@@ -218,7 +227,7 @@
 .readme ::ng-deep img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 6px;
+	border-radius: var(--raio);
 }
 
 /* imagens soltas num parágrafo (capturas de tela) ocupam a largura toda */
@@ -234,7 +243,7 @@
 	font-size: 0.875em;
 	background-color: var(--bg-secondary);
 	border: 1px solid var(--border);
-	border-radius: 6px;
+	border-radius: var(--raio);
 }
 
 .readme ::ng-deep pre {
@@ -245,7 +254,7 @@
 	line-height: 1.6;
 	background-color: var(--bg-secondary);
 	border: 1px solid var(--border);
-	border-radius: 6px;
+	border-radius: var(--raio);
 }
 
 .readme ::ng-deep pre code {

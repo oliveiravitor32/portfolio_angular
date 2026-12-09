@@ -1,9 +1,7 @@
-<div class="container">
-	<app-profile-card></app-profile-card>
-	<section>
-		<app-experience-tabs></app-experience-tabs>
-	</section>
-	<section>
-		<app-featured-projects></app-featured-projects>
-	</section>
-</div>
+<app-hero [dados]="dados.hero" [curriculoUrl]="dados.curriculoUrl" />
+<app-proof-strip [dados]="dados.provas" />
+<app-featured [dados]="dados.projetos" />
+<app-experience [dados]="dados.experiencia" />
+<app-how-i-work [dados]="dados.metodo" />
+<app-events-teaser [dados]="dados.eventos" />
+<app-contact-cta [dados]="dados.contato" [curriculoUrl]="dados.curriculoUrl" />

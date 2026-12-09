@@ -1,0 +1,19 @@
+@let m = dados();
+<section class="secao" id="metodo" aria-labelledby="h-met">
+	<div class="wrap">
+		<div class="secao__cab">
+			<span class="faixa">{{ m.secao.faixa }}</span>
+			<h2 id="h-met">{{ m.secao.titulo }}</h2>
+		</div>
+		<ol class="metodo">
+			@for (i of m.itens; track i.titulo; let n = $index) {
+				<li>
+					<span class="metodo__n mono" aria-hidden="true">0{{ n + 1 }}</span>
+					<h3>{{ i.titulo }}</h3>
+					<p>{{ i.texto }}</p>
+					<p class="metodo__onde"><span class="mono">Onde ver</span> {{ i.ondeVer }}</p>
+				</li>
+			}
+		</ol>
+	</div>
+</section>

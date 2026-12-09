@@ -1,11 +1,21 @@
-<footer class="footer">
-	<div class="footer__inner">
-		<p class="footer__copyright">
-			© 2025 oliveiravitor32 · Créditos:
-			<a class="footer__credits-link" target="_blank" href="https://tedawf.com/"
-				>tedawf.com</a
-			>
-		</p>
-		<app-social-links class="footer__social-links"></app-social-links>
+<footer class="rodape">
+	<div class="wrap rodape__in">
+		<p class="mono">© 2026 Vitor Santos</p>
+
+		<ul class="rodape__links">
+			<li><a href="https://www.linkedin.com/in/vitor-oliveira32" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (abre em nova aba)</span></a></li>
+			<li><a href="https://github.com/oliveiravitor32" target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+			<li><a [href]="'mailto:' + email">{{ email }}</a></li>
+		</ul>
+
+		<div class="eg-controles">
+			<button class="toggle-eg" type="button" [attr.aria-pressed]="egg.ligado()" (click)="egg.alternar()">
+				<span class="toggle-eg__trilho" aria-hidden="true"></span>
+				Trilhos interativos
+			</button>
+			<span class="mono" [style.visibility]="egg.ligado() ? 'visible' : 'hidden'">
+				Tecle <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> · <kbd>?</kbd> atalhos
+			</span>
+		</div>
 	</div>
 </footer>

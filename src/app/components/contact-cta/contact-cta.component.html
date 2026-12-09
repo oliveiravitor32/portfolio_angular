@@ -1,0 +1,25 @@
+@let c = dados();
+<section class="contato" id="contato" aria-labelledby="h-cta">
+	<div class="contato__trilhos" aria-hidden="true"><div><span></span><span></span><span></span><span></span></div></div>
+	<div class="wrap contato__in">
+		<span class="faixa">{{ c.secao.faixa }}</span>
+		<h2 id="h-cta">{{ c.secao.titulo }}</h2>
+		<p>{{ c.secao.texto }}</p>
+		<div class="contato__botoes">
+			<a class="btn btn--prim" [href]="'mailto:' + c.email">
+				<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 5 6-5"/></svg>
+				{{ c.enviar }}</a>
+			<button class="btn btn--sec" type="button" (click)="copiar()">
+				<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+				{{ c.copiar }}</button>
+			<a class="btn btn--sec" [href]="curriculoUrl()" download>{{ c.curriculo }}</a>
+		</div>
+		<p class="contato__email mono">{{ c.email }}</p>
+		<p class="contato__aviso mono" role="status" aria-live="polite">{{ aviso() }}</p>
+		<div class="contato__redes">
+			@for (r of c.redes; track r.url) {
+				<a class="link-seta" [href]="r.url" target="_blank" rel="noopener">{{ r.label }}<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+			}
+		</div>
+	</div>
+</section>

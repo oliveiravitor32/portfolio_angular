@@ -1,0 +1,225 @@
+import { IHomeData } from '../interfaces/home/home-data.interface';
+
+/* Textos da home (ESPECIFICACAO.md, seção 6), centralizados para tradução futura */
+export const HomeData: IHomeData = {
+	curriculoUrl: 'assets/files/resume.pdf',
+	hero: {
+		selo: 'Formando em dez/2026 · aberto a vagas júnior',
+		nome: 'Vitor Santos',
+		cargo: 'Desenvolvedor Full Stack (estágio)',
+		cargoApoio: '.NET, React e SQL Server',
+		frase: 'Ajudo a transformar etapas feitas em planilhas e e-mails em produto web, com API em .NET, front-end em React e SQL Server.',
+		apoio: 'Na ControlXRM, atuo nas duas camadas de um novo catálogo de espaços comerciais para shoppings e aeroportos. Nos projetos pessoais, construo desde jogos multiplayer em tempo real até IoT.',
+		ctaProjetos: 'Ver projetos',
+		ctaCurriculo: 'Baixar currículo',
+		ficha: {
+			titulo: 'perfil.md',
+			subtitulo: 'dev full stack · estágio',
+			foto: {
+				src: 'assets/images/profile.webp',
+				alt: 'Foto de Vitor Santos',
+				width: 72,
+				height: 72,
+			},
+			linhas: [
+				{ chave: 'agora', valor: 'estágio full stack na ControlXRM' },
+				{ chave: 'formação', valor: 'Ciência da Computação, UNIP (dez/2026)' },
+				{ chave: 'stack', valor: 'C#, .NET, React, SQL Server' },
+				{ chave: 'procuro', valor: 'vaga júnior full stack' },
+				{ chave: 'local', valor: 'São Paulo' },
+			],
+			links: [
+				{ label: 'linkedin', url: 'https://www.linkedin.com/in/vitor-oliveira32' },
+				{ label: 'github', url: 'https://github.com/oliveiravitor32' },
+			],
+		},
+	},
+	provas: [
+		{ destaque: 'SaaS B2B', texto: 'SaaS B2B em produção para aeroportos e shoppings' },
+		{ destaque: '0 → 1', texto: 'Novo produto do zero: API .NET + React' },
+		{ destaque: '1.100+', texto: 'Jogo multiplayer open source com 1.100+ testes' },
+		{ destaque: '304', texto: 'TCC com 304 testes automatizados' },
+	],
+	projetos: {
+		secao: {
+			faixa: 'Faixa 01 · Projetos',
+			titulo: 'Projetos em destaque',
+			texto: 'Cada projeto mostra o problema, a minha parte e como verifiquei que funciona.',
+		},
+		destaque: {
+			tipo: '01 · Jogo multiplayer',
+			titulo: 'RiffRush',
+			sintese: 'Um jogo de ritmo que virou laboratório de sistemas em tempo real.',
+			texto: 'Jogo de ritmo multiplayer para até 4 pessoas, na rede local ou online, com o celular como controle. Roda como app desktop, no navegador e no celular.',
+			selo: 'No ar · open source · equipe de 4',
+			arte: {
+				src: 'assets/images/riffrush_personagens.webp',
+				alt: 'Arte dos personagens jogáveis do RiffRush em poses de dança, sobre fundo escuro',
+				width: 1500,
+				height: 700,
+			},
+			logo: {
+				src: 'assets/images/riffrush_logo.webp',
+				alt: '',
+				width: 320,
+				height: 200,
+			},
+			metricas: [
+				{ valor: '1.100+', rotulo: 'testes automatizados' },
+				{ valor: '100+', rotulo: 'jogadores simultâneos' },
+				{ valor: '4 devs', rotulo: 'na equipe' },
+				{ valor: '423', rotulo: 'commits meus' },
+			],
+			decisoes: [
+				{
+					titulo: 'Um motor, dois lados',
+					texto: 'escrito uma vez em Rust, roda em WebAssembly no jogo e no servidor, que rejoga cada partida ranqueada antes de liberar XP. Testes de paridade garantem o mesmo resultado nota por nota.',
+				},
+				{
+					titulo: 'Tempo real na borda',
+					texto: 'WebSocket sobre Cloudflare Workers com Durable Objects; cada sala tem o próprio estado e escala sozinha. Autenticação no handshake, nunca na URL.',
+				},
+				{
+					titulo: 'API hexagonal em Rust',
+					texto: 'regras de negócio isoladas do HTTP e do banco, login Google (OAuth2 + JWT), TDD do começo ao fim.',
+				},
+			],
+			minhaParte: 'participei de todas as camadas, com foco no motor do jogo em Rust/WASM e no multiplayer em tempo real.',
+			stack: ['Rust', 'WebAssembly', 'React 19', 'Tauri 2', 'Cloudflare Workers', 'PostgreSQL'],
+			links: [
+				{ label: 'Jogar', url: 'https://riffrush.com.br' },
+				{ label: 'Código', url: 'https://github.com/lucasherrerods/riffrush' },
+				{ label: 'Post', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7521243373459091456/' },
+			],
+			estudoDeCaso: { label: 'Estudo de caso', url: '/projetos/riffrush/estudo-de-caso', interno: true },
+		},
+		cards: [
+			{
+				id: 'p-tcc',
+				tipo: '02 · TCC · IoT',
+				titulo: 'Iluminação pública adaptativa (TCC)',
+				texto: 'Prova de conceito para São Paulo: o movimento da via define a luz de cada poste, sem ficar abaixo da norma.',
+				parte: 'Fiz firmware ESP32, MQTT com TLS, nuvem e banco.',
+				provas: ['304 testes', '0 violações da NBR 5101'],
+				tags: ['C++ (ESP32)', 'MQTT', 'PostgreSQL'],
+				imagem: {
+					src: 'assets/images/tcc_painel_monitoramento.webp',
+					alt: 'Painel web de monitoramento mostrando o estado e a intensidade de luz de cada poste',
+					width: 1200,
+					height: 528,
+				},
+				links: [
+					{ label: 'Demo', url: 'https://tcc-2-pi.vercel.app' },
+					{ label: 'Código', url: 'https://github.com/oliveiravitor32/TCC2' },
+					{ label: 'Estudo de caso', url: '/projetos/TCC2/estudo-de-caso', interno: true },
+				],
+			},
+			{
+				id: 'p-riftlytics',
+				tipo: '03 · Full stack · em produção',
+				titulo: 'Riftlytics',
+				texto: 'App full stack em produção que analisa jogadores de League of Legends e usa IA para gerar insights de desempenho e compatibilidade de duo.',
+				parte: '',
+				provas: ['~40 testes', 'CI'],
+				tags: ['Next.js', 'PostgreSQL', 'IA'],
+				arteLegenda: 'riftlytics.vercel.app',
+				links: [
+					{ label: 'Demo', url: 'https://riftlytics.vercel.app' },
+					{ label: 'Código', url: 'https://github.com/oliveiravitor32/riftlytics_ia_nextjs_postgresql' },
+				],
+			},
+			{
+				id: 'p-pdf',
+				tipo: '04 · Front-end · acessibilidade',
+				titulo: 'Leitor de PDF customizável',
+				texto: 'Cores, fontes (até OpenDyslexic) e espaçamento ajustáveis, com modo ebook.',
+				parte: 'pdf.js em Web Worker e renderização preguiçosa: 272 páginas abrem sem processar tudo.',
+				provas: [],
+				tags: ['React', 'TypeScript', 'pdf.js'],
+				imagem: {
+					src: 'assets/images/project_pdf_reader_reading_mode.webp',
+					alt: 'Leitor de PDF em modo de leitura escuro, com painel de aparência para fonte, tamanho e espaçamento',
+					width: 1387,
+					height: 885,
+				},
+				links: [
+					{ label: 'Demo', url: 'https://leitor-de-pdf-customizavel-react.vercel.app/' },
+					{ label: 'Código', url: 'https://github.com/oliveiravitor32/leitor-de-pdf-customizavel_react' },
+					{ label: 'Estudo de caso', url: '/projetos/leitor-de-pdf-customizavel_react/estudo-de-caso', interno: true },
+				],
+			},
+		],
+		verTodos: { label: 'Ver todos os projetos', url: '/projetos', interno: true },
+		tambem: 'Kanban Insights, The Fallen Piolin, Organizador de Arquivos e o arquivo de projetos de curso.',
+	},
+	experiencia: {
+		secao: { faixa: 'Faixa 02 · Experiência', titulo: 'Experiência' },
+		empresa: 'ControlXRM',
+		cargo: 'Estágio full stack',
+		periodo: 'abr/2026 – hoje',
+		logo: {
+			src: 'assets/logos/controlxrm-logo.jpg',
+			alt: 'Logo da ControlXRM',
+			width: 56,
+			height: 56,
+		},
+		itens: [
+			'Integro o time reduzido que constrói do zero um catálogo sob demanda de espaços comerciais, com API em .NET e front-end em React, atuando nas duas camadas.',
+			'Participo do fluxo de captação dentro da aplicação: análise dos espaços, envio de documentos e geração da proposta de loja, que dá origem ao contrato.',
+			'Contribuo com login compartilhado via Redis entre aplicações, multi-tenant e acesso sem senha por código enviado por e-mail.',
+			'Evoluo e corrijo funcionalidades do SaaS B2B principal (C#, .NET, Razor, SQL Server), usado por operadores de aeroportos e shoppings, em Scrum.',
+		],
+		tags: ['C#', '.NET', 'React', 'Razor', 'SQL Server', 'Redis', 'AWS', 'Scrum'],
+		formacao: 'Ciência da Computação · UNIP · formando em dez/2026',
+	},
+	metodo: {
+		secao: { faixa: 'Faixa 03 · Método', titulo: 'Como eu trabalho' },
+		itens: [
+			{
+				titulo: 'Especificação antes do código',
+				texto: 'Escrevo casos de uso e registro decisões antes de implementar, para que qualquer pessoa entenda o porquê.',
+				ondeVer: 'Organizador de Arquivos (11 ADRs), TCC',
+			},
+			{
+				titulo: 'Privacidade como requisito',
+				texto: 'O dado do usuário não sai da máquina sem motivo.',
+				ondeVer: 'Leitor de PDF, Kanban Insights',
+			},
+			{
+				titulo: 'Decisões e limites declarados',
+				texto: 'Cada escolha com a alternativa descartada, inclusive o que não funcionou.',
+				ondeVer: 'estudo de caso do Leitor, TCC (hipótese não sustentada publicada)',
+			},
+		],
+	},
+	eventos: {
+		secao: { faixa: 'Faixa 04 · Eventos', titulo: 'Eventos' },
+		data: '2026 · ICET',
+		titulo: 'Jornadas de Tecnologia 2026 (ICET)',
+		texto: 'Apresentei o The Fallen Piolin no estande com o time.',
+		imagem: {
+			src: 'assets/images/activity_jornadas_icet_1.webp',
+			alt: 'Vitor e o time no estande das Jornadas de Tecnologia 2026 do ICET',
+			width: 800,
+			height: 600,
+		},
+		link: { label: 'Ler o post', url: '/eventos/jornadas-de-tecnologia-2026-icet', interno: true },
+	},
+	contato: {
+		secao: {
+			faixa: 'Faixa final · Contato',
+			titulo: 'Tem uma vaga ou um projeto em .NET e React?',
+			texto: 'Mande uma mensagem e eu explico qualquer projeto desta página em detalhe.',
+		},
+		email: 'oliveiravitor327@gmail.com',
+		enviar: 'Enviar e-mail',
+		copiar: 'Copiar e-mail',
+		copiado: 'E-mail copiado.',
+		erroCopiar: 'Não foi possível copiar. Selecione o e-mail acima.',
+		curriculo: 'Baixar currículo',
+		redes: [
+			{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/vitor-oliveira32' },
+			{ label: 'GitHub', url: 'https://github.com/oliveiravitor32' },
+		],
+	},
+};

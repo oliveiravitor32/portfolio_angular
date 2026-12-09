@@ -1,0 +1,39 @@
+@let h = dados();
+<section class="hero" aria-labelledby="h-hero">
+	<div class="wrap hero__grade">
+		<div>
+			<p class="selo"><span class="selo__luz" aria-hidden="true"></span>{{ h.selo }}</p>
+			<h1 id="h-hero">{{ h.nome }}<span class="hero__ponto" aria-hidden="true">.</span></h1>
+			<p class="hero__cargo"><b>{{ h.cargo }}</b> · {{ h.cargoApoio }}</p>
+			<p class="hero__frase">{{ h.frase }}</p>
+			<p class="hero__apoio">{{ h.apoio }}</p>
+			<div class="hero__ctas">
+				<a class="btn btn--prim" href="#projetos">{{ h.ctaProjetos }}
+					<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+				<a class="btn btn--sec" [href]="curriculoUrl()" download>{{ h.ctaCurriculo }}</a>
+			</div>
+		</div>
+
+		<aside class="perfil" aria-label="Ficha resumida">
+			<div class="perfil__barra mono" aria-hidden="true"><i></i><i></i><i></i><span>{{ h.ficha.titulo }}</span></div>
+			<div class="perfil__cab">
+				<img [src]="h.ficha.foto.src" [alt]="h.ficha.foto.alt" [width]="h.ficha.foto.width" [height]="h.ficha.foto.height" fetchpriority="high">
+				<div>
+					<p class="perfil__nome">{{ h.nome }}</p>
+					<p class="perfil__sub mono">{{ h.ficha.subtitulo }}</p>
+				</div>
+			</div>
+			<dl class="kv">
+				@for (l of h.ficha.linhas; track l.chave) {
+					<div><dt class="mono">{{ l.chave }}</dt><dd>{{ l.valor }}</dd></div>
+				}
+			</dl>
+			<div class="perfil__links">
+				@for (l of h.ficha.links; track l.url) {
+					<a class="mono" [href]="l.url" target="_blank" rel="noopener">{{ l.label }}<span class="sr-only"> (abre em nova aba)</span></a>
+				}
+				<a class="mono" [href]="curriculoUrl()" download>cv.pdf<span class="sr-only"> (baixar currículo)</span></a>
+			</div>
+		</aside>
+	</div>
+</section>

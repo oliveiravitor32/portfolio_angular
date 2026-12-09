@@ -1,0 +1,7 @@
+<div class="wrap">
+	<ul class="provas" aria-label="Provas rápidas">
+		@for (p of dados(); track p.texto) {
+			<li><span class="provas__num" aria-hidden="true">{{ p.destaque }}</span><p>{{ p.texto }}</p></li>
+		}
+	</ul>
+</div>

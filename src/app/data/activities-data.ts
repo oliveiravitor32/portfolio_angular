@@ -153,35 +153,35 @@ export const ActivitiesData: IActivityItem[] = [
 		],
 		images: [
 			{
-				src: 'assets/images/activity_jornadas_icet_1.jpg',
+				src: 'assets/images/activity_jornadas_icet_1.webp',
 				alt: 'Vitor, Helen e Bruno em frente ao banner do The Fallen Piolin',
 			},
 			{
-				src: 'assets/images/activity_jornadas_icet_2.jpg',
+				src: 'assets/images/activity_jornadas_icet_2.webp',
 				alt: 'Banner do projeto The Fallen Piolin',
 			},
 			{
-				src: 'assets/images/activity_jornadas_icet_3.jpg',
+				src: 'assets/images/activity_jornadas_icet_3.webp',
 				alt: 'Foto em grupo com os participantes do evento',
 			},
 			{
-				src: 'assets/images/activity_jornadas_icet_4.jpg',
+				src: 'assets/images/activity_jornadas_icet_4.webp',
 				alt: 'Conversa com egressos no palco do auditório',
 			},
 			{
-				src: 'assets/images/activity_jornadas_icet_5.jpg',
+				src: 'assets/images/activity_jornadas_icet_5.webp',
 				alt: 'Palestrante no palco com o auditório ao fundo',
 			},
 			{
-				src: 'assets/images/activity_jornadas_icet_6.jpg',
+				src: 'assets/images/activity_jornadas_icet_6.webp',
 				alt: 'Palestra de computação quântica com Marcus Leite',
 			},
 			{
-				src: 'assets/images/activity_jornadas_icet_7.jpg',
+				src: 'assets/images/activity_jornadas_icet_7.webp',
 				alt: 'Palco do auditório antes da palestra',
 			},
 			{
-				src: 'assets/images/activity_jornadas_icet_8.jpg',
+				src: 'assets/images/activity_jornadas_icet_8.webp',
 				alt: 'Cartaz de divulgação das Jornadas de Tecnologia 2026',
 			},
 		],

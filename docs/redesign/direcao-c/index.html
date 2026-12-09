@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitor Oliveira · Desenvolvedor Full Stack (.NET, React, SQL Server)</title>
+<meta name="description" content="Desenvolvedor full stack em estágio na ControlXRM. API em .NET, front-end em React e SQL Server. Formando em dez/2026, aberto a vagas júnior.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema antes da pintura, sem flash
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    document.documentElement.setAttribute('data-tema', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root {
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* escala tipográfica (1.250, com clamp no display) */
+  --t-xs: 0.75rem;    /* 12 */
+  --t-sm: 0.875rem;   /* 14 */
+  --t-md: 1rem;       /* 16 */
+  --t-lg: 1.125rem;   /* 18 */
+  --t-xl: 1.375rem;   /* 22 */
+  --t-2xl: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  --t-hero: clamp(2.6rem, 1.4rem + 5.6vw, 5.25rem);
+
+  /* espaçamento base 4 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  --raio: 6px;
+  --raio-lg: 10px;
+  --largura: 1160px;
+  --medida: 68ch;
+  --trilho-linha: 1px;
+  --dur: 180ms;
+}
+
+/* Claro: papel quente, tinta grafite, vermelho de sinal */
+:root, [data-tema="claro"] {
+  --bg: #F5F2EC;
+  --bg-2: #EDE8DF;
+  --surface: #FFFFFF;
+  --surface-2: #FAF8F4;
+  --line: #DDD6CA;
+  --line-strong: #C4BBAC;
+  --text: #17141A;
+  --text-2: #4A4450;
+  --muted: #5F5866;
+  --accent: #C0281A;        /* 5.6:1 no --bg */
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(192, 40, 26, 0.09);
+  --lane: rgba(23, 20, 26, 0.06);
+  --lane-hit: rgba(192, 40, 26, 0.10);
+  --stage: #15121A;          /* palco escuro fixo para arte do jogo */
+  --stage-text: #EDEAF0;
+  --focus: #0B57D0;
+  --shadow: 0 1px 0 rgba(23,20,26,.04), 0 8px 24px -12px rgba(23,20,26,.18);
+}
+[data-tema="escuro"] {
+  --bg: #111014;
+  --bg-2: #16141A;
+  --surface: #1A181F;
+  --surface-2: #211E27;
+  --line: #2D2933;
+  --line-strong: #3E3946;
+  --text: #EEEBF1;
+  --text-2: #C9C4CF;
+  --muted: #A49EAB;
+  --accent: #FF5C47;        /* 6.4:1 no --bg */
+  --accent-ink: #140C0B;
+  --accent-soft: rgba(255, 92, 71, 0.10);
+  --lane: rgba(238, 235, 241, 0.05);
+  --lane-hit: rgba(255, 92, 71, 0.12);
+  --stage: #15121A;
+  --stage-text: #EEEBF1;
+  --focus: #8AB4FF;
+  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 12px 32px -16px rgba(0,0,0,.6);
+}
+
+/* ============ Base ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--t-md)/1.6 var(--f-body);
+  overflow-x: hidden;
+  transition: background-color var(--dur), color var(--dur);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--f-display); font-stretch: 112%; letter-spacing: -0.01em; line-height: 1.05; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+.skip {
+  position: absolute; left: var(--s-4); top: -100px; z-index: 100;
+  background: var(--text); color: var(--bg); padding: var(--s-3) var(--s-4);
+  border-radius: var(--raio); font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: var(--s-4); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 var(--s-5); position: relative; }
+.mono { font-family: var(--f-mono); font-size: var(--t-xs); letter-spacing: 0.02em; }
+.prose { max-width: var(--medida); }
+.placeholder {
+  font-family: var(--f-mono); font-size: var(--t-xs); color: var(--muted);
+  border: 1px dashed var(--line-strong); border-radius: 4px; padding: 1px 6px; white-space: nowrap;
+}
+
+/* ============ Trilhos (fundo) ============
+   4 pistas alinhadas à grade de 4 colunas do conteúdo. */
+.trilhos {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  display: flex; justify-content: center;
+}
+.trilhos__grade {
+  width: 100%; max-width: var(--largura); padding: 0 var(--s-5);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.trilho {
+  position: relative;
+  border-left: var(--trilho-linha) solid var(--lane);
+  transition: background-color 260ms ease-out;
+}
+.trilho:last-child { border-right: var(--trilho-linha) solid var(--lane); }
+.trilho.aceso { background: var(--lane-hit); transition-duration: 40ms; }
+.trilho .nota-cai {
+  position: absolute; left: 50%; top: -24px; width: 44%; height: 10px; margin-left: -22%;
+  border-radius: 3px; background: var(--accent); opacity: .85;
+  animation: cair 700ms cubic-bezier(.4,0,1,1) forwards;
+}
+@keyframes cair { to { transform: translateY(105vh); opacity: .2; } }
+main, header, footer { position: relative; z-index: 1; }
+
+/* ============ Progresso (combo) ============ */
+.combo {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: transparent;
+}
+.combo__barra { height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ============ Header ============ */
+.topo {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(140%) blur(8px);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+@supports not (background: color-mix(in srgb, red 50%, blue)) { .topo { background: var(--bg); } }
+.topo__in { display: flex; align-items: center; gap: var(--s-4); height: 64px; }
+.marca { display: inline-flex; align-items: center; gap: var(--s-3); text-decoration: none; font-weight: 600; }
+.marca__icone { display: grid; grid-template-columns: repeat(4, 4px); gap: 3px; height: 22px; align-items: end; }
+.marca__icone i { display: block; width: 4px; background: var(--text); border-radius: 1px; height: 100%; opacity: .25; }
+.marca__icone i:nth-child(3) { opacity: 1; background: var(--accent); height: 55%; }
+.marca__nome { font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: var(--t-md); letter-spacing: 0; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: var(--s-1); }
+.nav a {
+  text-decoration: none; font-size: var(--t-sm); color: var(--text-2); font-weight: 500;
+  padding: var(--s-2) var(--s-3); border-radius: var(--raio);
+}
+.nav a:hover { color: var(--text); background: var(--bg-2); }
+.nav a[aria-current="true"] { color: var(--text); }
+.acoes-topo { display: flex; align-items: center; gap: var(--s-2); }
+.btn-icone {
+  width: 40px; height: 40px; display: inline-grid; place-items: center;
+  border: 1px solid var(--line); border-radius: var(--raio); background: var(--surface);
+  color: var(--text); cursor: pointer;
+}
+.btn-icone:hover { border-color: var(--line-strong); }
+.btn-icone svg { width: 18px; height: 18px; }
+.ico-sol { display: none; }
+[data-tema="escuro"] .ico-sol { display: block; }
+[data-tema="escuro"] .ico-lua { display: none; }
+.menu-btn { display: none; }
+
+/* ============ Botões ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 44px; padding: 0 var(--s-5); border-radius: var(--raio);
+  font: 600 var(--t-sm)/1 var(--f-body); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: background-color var(--dur), border-color var(--dur), transform var(--dur);
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn--prim { background: var(--accent); color: var(--accent-ink); }
+.btn--prim:hover { filter: brightness(1.06); }
+.btn--sec { background: var(--surface); color: var(--text); border-color: var(--line-strong); }
+.btn--sec:hover { border-color: var(--text); }
+.btn--fantasma { background: transparent; color: var(--text); padding: 0 var(--s-3); }
+.btn--fantasma:hover { background: var(--bg-2); }
+.btn--sm { min-height: 36px; padding: 0 var(--s-4); }
+
+/* ============ Seções ============ */
+.secao { padding: var(--s-9) 0 0; scroll-margin-top: 72px; }
+.secao__cab { display: grid; gap: var(--s-3); margin-bottom: var(--s-7); }
+.faixa {
+  display: inline-flex; align-items: center; gap: var(--s-3);
+  font-family: var(--f-mono); font-size: var(--t-xs); color: var(--muted); text-transform: uppercase; letter-spacing: .08em;
+}
+.faixa::before {
+  content: ""; width: 22px; height: 8px; border-radius: 2px; background: var(--accent);
+}
+.secao__cab h2 { font-size: var(--t-2xl); font-weight: 800; }
+.secao__cab p { color: var(--text-2); max-width: 60ch; }
+
+/* ============ Hero ============ */
+.hero { padding: var(--s-8) 0 var(--s-7); }
+.hero__grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); align-items: end; }
+.meta-linha { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); color: var(--muted); margin-bottom: var(--s-5); }
+.meta-linha span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.meta-linha span::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: var(--line-strong); flex: none; }
+.hero h1 { font-size: var(--t-hero); font-weight: 850; font-stretch: 118%; letter-spacing: -0.025em; line-height: .95; }
+.hero h1 .ponto { color: var(--accent); }
+.cargo { margin-top: var(--s-4); font: 500 var(--t-lg)/1.4 var(--f-body); color: var(--text); }
+.cargo b { font-weight: 600; }
+.valor { margin-top: var(--s-5); font-size: var(--t-xl); line-height: 1.45; max-width: 40ch; font-weight: 500; letter-spacing: -0.005em; }
+.apoio { margin-top: var(--s-4); color: var(--text-2); max-width: 60ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+.selo {
+  display: inline-flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-5);
+  padding: 6px 12px 6px 8px; border: 1px solid var(--line-strong); border-radius: 999px;
+  font-size: var(--t-sm); font-weight: 500; background: var(--surface);
+}
+.selo__luz { width: 10px; height: 10px; border-radius: 50%; background: #1E9E5A; box-shadow: 0 0 0 3px rgba(30,158,90,.18); }
+
+/* Setlist: atalhos para os projetos */
+.setlist {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--raio-lg);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.setlist__cab { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4); border-bottom: 1px solid var(--line); }
+.setlist__cab img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.setlist__cab strong { display: block; font-size: var(--t-sm); }
+.setlist__cab span { color: var(--muted); }
+.setlist ol { list-style: none; margin: 0; padding: var(--s-2); counter-reset: f; }
+.setlist li a {
+  display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: var(--s-3);
+  padding: var(--s-3); border-radius: var(--raio); text-decoration: none;
+}
+.setlist li a:hover { background: var(--surface-2); }
+.setlist li a:hover .setlist__n { color: var(--accent); }
+.setlist__n { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--muted); }
+.setlist__t { font-weight: 600; font-size: var(--t-sm); line-height: 1.3; }
+.setlist__t small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-xs); margin-top: 2px; }
+.setlist__tag { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--muted); }
+.setlist__pe { padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--s-3); color: var(--muted); }
+
+/* ============ Faixa de provas: 4 pistas ============ */
+.provas { margin-top: var(--s-7); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.provas ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.provas li { padding: var(--s-5) var(--s-4) var(--s-5) 0; position: relative; }
+.provas li:nth-child(2n) { padding-left: var(--s-4); border-left: 1px solid var(--line); }
+.provas li:nth-child(n+3) { border-top: 1px solid var(--line); }
+.provas__num { font-family: var(--f-display); font-stretch: 118%; font-weight: 800; font-size: var(--t-xl); line-height: 1; display: block; margin-bottom: var(--s-2); }
+.provas__num em { font-style: normal; color: var(--accent); }
+.provas p { font-size: var(--t-sm); color: var(--text-2); line-height: 1.45; }
+
+/* ============ Projetos ============ */
+.chip-lista { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-family: var(--f-mono); font-size: var(--t-xs); line-height: 1; padding: 6px 8px;
+  border-radius: 4px; background: var(--bg-2); color: var(--text-2); border: 1px solid var(--line);
+}
+.links { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.link-seta {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--t-sm);
+  text-decoration: none; padding: var(--s-2) 0; margin-right: var(--s-4);
+  border-bottom: 1px solid transparent;
+}
+.link-seta:hover { border-bottom-color: currentColor; color: var(--accent); }
+.link-seta svg { width: 14px; height: 14px; }
+
+/* Destaque: RiffRush */
+.destaque {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--raio-lg);
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.palco { background: var(--stage); color: var(--stage-text); position: relative; overflow: hidden; }
+.palco__arte { width: 100%; aspect-ratio: 15 / 7; object-fit: cover; }
+.palco__trilhos {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+  display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none;
+}
+.palco__trilhos span { border-left: 1px solid rgba(255,255,255,.06); }
+.palco__hit { position: absolute; left: 0; right: 0; bottom: 18%; height: 2px; background: rgba(255,92,71,.55); }
+.palco__selo {
+  position: absolute; left: var(--s-4); top: var(--s-4);
+  font-family: var(--f-mono); font-size: var(--t-xs); color: var(--stage-text);
+  background: rgba(17,16,20,.78); border: 1px solid rgba(255,255,255,.14); border-radius: 4px; padding: 5px 8px;
+}
+.palco__logo { position: absolute; right: var(--s-4); bottom: var(--s-4); width: 92px; border-radius: 6px; }
+.destaque__corpo { padding: var(--s-6) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.destaque__a, .destaque__b { display: contents; }
+.destaque__titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); }
+.destaque h3 { font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); font-weight: 850; font-stretch: 118%; }
+.destaque__sintese { font-size: var(--t-lg); line-height: 1.5; max-width: 52ch; }
+.destaque__desc { color: var(--text-2); max-width: var(--medida); }
+.metricas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--raio); overflow: hidden; }
+.metrica { padding: var(--s-4); background: var(--surface-2); }
+.metrica:nth-child(2n) { border-left: 1px solid var(--line); }
+.metrica:nth-child(n+3) { border-top: 1px solid var(--line); }
+.metrica b { display: block; font-family: var(--f-display); font-stretch: 118%; font-weight: 800; font-size: var(--t-xl); line-height: 1.1; }
+.metrica span { font-size: var(--t-xs); color: var(--muted); font-family: var(--f-mono); }
+.pontos { list-style: none; display: grid; gap: var(--s-3); }
+.pontos li { position: relative; padding-left: var(--s-5); color: var(--text-2); max-width: var(--medida); }
+.pontos li::before {
+  content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 4px; border-radius: 1px; background: var(--accent);
+}
+.pontos li strong { color: var(--text); font-weight: 600; }
+
+/* Cards secundários, com "nota" que cai até a linha de acerto */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin-top: var(--s-5); }
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--raio-lg);
+  overflow: hidden; transition: border-color var(--dur), transform var(--dur), box-shadow var(--dur);
+}
+.card:hover, .card:focus-within { border-color: var(--line-strong); box-shadow: var(--shadow); }
+.card__midia { aspect-ratio: 16 / 9; background: var(--bg-2); border-bottom: 1px solid var(--line); overflow: hidden; }
+.card__midia img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.card__corpo { padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); flex: 1; }
+.card__tipo { color: var(--muted); }
+.card h3 { font-size: var(--t-xl); font-weight: 800; }
+.card p { color: var(--text-2); font-size: var(--t-md); }
+.card__parte { font-size: var(--t-sm) !important; }
+.card__parte b { color: var(--text); font-weight: 600; }
+.card__prova { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-mono); font-size: var(--t-xs); color: var(--text); }
+.card__prova span::before { content: "▸ "; color: var(--accent); }
+.card .links { margin-top: auto; padding-top: var(--s-2); }
+.acerto { position: relative; height: 4px; background: var(--line); }
+.acerto::after {
+  content: ""; position: absolute; inset: 0; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 260ms cubic-bezier(.2,.8,.2,1);
+}
+.card:hover .acerto::after, .card:focus-within .acerto::after { transform: scaleX(1); }
+.nota {
+  position: absolute; right: var(--s-5); top: 0; width: 28px; height: 8px; border-radius: 2px;
+  background: var(--accent); opacity: 0; transform: translateY(-12px);
+  transition: transform 260ms cubic-bezier(.4,0,1,1), opacity 120ms;
+}
+.card:hover .nota, .card:focus-within .nota { opacity: 1; transform: translateY(12px); }
+
+.riftlytics-arte {
+  height: 100%; display: grid; place-content: center; text-align: center; gap: var(--s-2);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(255,255,255,.06) calc(25% - 1px) 25%),
+    var(--stage);
+  color: var(--stage-text);
+}
+.riftlytics-arte b { font-family: var(--f-display); font-stretch: 125%; font-weight: 850; font-size: 1.9rem; letter-spacing: -0.02em; }
+.riftlytics-arte span { font-family: var(--f-mono); font-size: var(--t-xs); color: #B9B3C0; }
+
+.arquivo {
+  margin-top: var(--s-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-4) var(--s-5); border: 1px dashed var(--line-strong); border-radius: var(--raio-lg); color: var(--text-2);
+}
+.arquivo p { font-size: var(--t-sm); max-width: 70ch; }
+
+/* ============ Experiência ============ */
+.exp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+.exp__lado { display: grid; gap: var(--s-3); align-content: start; }
+.exp__logo { width: 56px; height: 56px; border-radius: var(--raio); border: 1px solid var(--line); object-fit: cover; background: #fff; }
+.exp__lado h3 { font-size: var(--t-xl); font-weight: 800; }
+.exp__lado p { color: var(--text-2); font-size: var(--t-sm); }
+.exp__data { color: var(--muted); }
+.exp__corpo { display: grid; gap: var(--s-5); }
+.exp .pontos li { padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+.exp .pontos li:last-child { border-bottom: 0; }
+
+/* ============ Como eu trabalho ============ */
+.metodo { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); counter-reset: m; }
+.metodo li {
+  padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--raio-lg); background: var(--surface);
+  display: grid; gap: var(--s-3); align-content: start;
+}
+.metodo__n { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--accent); }
+.metodo h3 { font-size: var(--t-lg); font-weight: 800; font-stretch: 112%; line-height: 1.2; }
+.metodo p { color: var(--text-2); font-size: var(--t-sm); line-height: 1.55; }
+
+/* ============ Eventos ============ */
+.evento {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--raio-lg); background: var(--surface);
+}
+.evento img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.evento__txt { padding: var(--s-5); display: grid; gap: var(--s-2); align-content: center; }
+.evento__txt h3 { font-size: var(--t-lg); font-weight: 800; }
+.evento__txt p { color: var(--text-2); font-size: var(--t-sm); max-width: 60ch; }
+
+/* ============ CTA final ============ */
+.contato {
+  margin-top: var(--s-9); padding: var(--s-8) 0;
+  background: var(--stage); color: var(--stage-text);
+  position: relative; overflow: hidden;
+}
+.contato .trilhos-cta {
+  position: absolute; inset: 0; display: flex; justify-content: center; pointer-events: none;
+}
+.contato .trilhos-cta div { width: 100%; max-width: var(--largura); padding: 0 var(--s-5); display: grid; grid-template-columns: repeat(4, 1fr); }
+.contato .trilhos-cta span { border-left: 1px solid rgba(255,255,255,.06); }
+.contato .trilhos-cta span:last-child { border-right: 1px solid rgba(255,255,255,.06); }
+.contato__in { position: relative; display: grid; gap: var(--s-5); }
+.contato .faixa { color: #B9B3C0; }
+.contato .faixa::before { background: #FF5C47; }
+.contato h2 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem); font-weight: 850; font-stretch: 118%; max-width: 18ch; letter-spacing: -0.02em; }
+.contato p { color: #C9C4CF; font-size: var(--t-lg); max-width: 52ch; }
+.contato .btn--prim { background: #FF5C47; color: #140C0B; }
+.contato .btn--sec { background: transparent; color: #EEEBF1; border-color: #5A5463; }
+.contato .btn--sec:hover { border-color: #EEEBF1; }
+.contato :focus-visible { outline-color: #8AB4FF; }
+.contato__email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+.contato .contato__aviso { font-size: var(--t-xs); max-width: none; font-family: var(--f-mono); font-size: var(--t-xs); color: #B9B3C0; }
+.contato__aviso code { color: #EEEBF1; border: 1px dashed #5A5463; padding: 1px 6px; border-radius: 4px; }
+.contato__redes { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.contato__redes a { color: #EEEBF1; }
+.contato__redes .link-seta:hover { color: #FF8A78; }
+.contato .copiado { font-size: var(--t-xs); min-height: 1.2em; font-family: var(--f-mono); font-size: var(--t-xs); color: #7FD6A4; }
+
+/* ============ Rodapé ============ */
+.rodape { background: var(--stage); color: #B9B3C0; border-top: 1px solid rgba(255,255,255,.08); padding: var(--s-5) 0 var(--s-6); }
+.rodape__in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4); }
+.rodape a { color: #EEEBF1; }
+.toggle-eg {
+  display: inline-flex; align-items: center; gap: var(--s-2); cursor: pointer;
+  font-family: var(--f-mono); font-size: var(--t-xs); color: #B9B3C0; background: none; border: 0; padding: var(--s-2) 0;
+}
+.toggle-eg__trilho { width: 30px; height: 16px; border-radius: 999px; background: #3E3946; position: relative; transition: background var(--dur); }
+.toggle-eg__trilho::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #EEEBF1; transition: transform var(--dur); }
+.toggle-eg[aria-pressed="true"] .toggle-eg__trilho { background: #FF5C47; }
+.toggle-eg[aria-pressed="true"] .toggle-eg__trilho::after { transform: translateX(14px); }
+kbd {
+  font-family: var(--f-mono); font-size: var(--t-xs); padding: 1px 5px; border-radius: 3px;
+  border: 1px solid #5A5463; border-bottom-width: 2px; color: #EEEBF1;
+}
+
+/* Contador de combo do easter egg */
+.combo-hud {
+  position: fixed; right: var(--s-4); bottom: var(--s-4); z-index: 70;
+  font-family: var(--f-mono); font-size: var(--t-xs); color: var(--text);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--raio);
+  padding: var(--s-2) var(--s-3); box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(8px); transition: opacity var(--dur), transform var(--dur); pointer-events: none;
+}
+.combo-hud.on { opacity: 1; transform: none; }
+.combo-hud b { color: var(--accent); font-size: var(--t-sm); }
+
+/* ============ Responsivo ============ */
+@media (max-width: 759px) {
+  .nav { display: none; }
+  .nav.aberto {
+    display: grid; position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--bg); border-bottom: 1px solid var(--line); padding: var(--s-3) var(--s-5) var(--s-4);
+  }
+  .nav.aberto a { padding: var(--s-3); font-size: var(--t-md); }
+  .menu-btn { display: inline-grid; }
+  .acoes-topo { margin-left: auto; }
+  .acoes-topo .btn--cv { display: none; }
+  .trilho:nth-child(n+2) { border-left-color: transparent; }
+  .secao { padding-top: var(--s-8); }
+  .ctas .btn { flex: 1 1 auto; }
+  .setlist { display: none; }
+  .palco__logo { width: 56px; right: var(--s-3); bottom: var(--s-3); }
+  .palco__selo { left: var(--s-3); top: var(--s-3); }
+  .hero { padding-top: var(--s-6); }
+}
+@media (min-width: 760px) {
+  .provas ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .provas li, .provas li:nth-child(2n) { padding: var(--s-5) var(--s-4); border-left: 0; border-top: 0 !important; }
+  .provas li + li { border-left: 1px solid var(--line); }
+  .provas li:first-child { padding-left: 0; }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metodo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metricas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metrica:nth-child(n) { border-top: 0; border-left: 1px solid var(--line); }
+  .metrica:first-child { border-left: 0; }
+  .evento { grid-template-columns: 280px minmax(0, 1fr); }
+  .evento img { height: 100%; aspect-ratio: auto; }
+  .exp { grid-template-columns: 3fr 9fr; gap: var(--s-7); }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .hero { padding: var(--s-9) 0 var(--s-7); }
+  .hero__grade { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s-8); }
+  .palco__arte { aspect-ratio: 1500 / 560; object-position: 50% 45%; }
+  .destaque__corpo {
+    padding: var(--s-7) var(--s-6);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--s-8);
+  }
+  .destaque__a, .destaque__b { display: grid; gap: var(--s-5); align-content: start; }
+  .metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrica:nth-child(n) { border-left: 0; border-top: 0; }
+  .metrica:nth-child(2n) { border-left: 1px solid var(--line); }
+  .metrica:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+@media (hover: none) and (pointer: coarse) { .eg-controles { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; }
+  .nota { display: none; }
+  .trilho .nota-cai { display: none; }
+}
+@media print {
+  .trilhos, .combo, .topo, .combo-hud { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="combo" aria-hidden="true"><div class="combo__barra" id="comboBarra"></div></div>
+
+<div class="trilhos" aria-hidden="true">
+  <div class="trilhos__grade">
+    <div class="trilho" data-t="0"></div><div class="trilho" data-t="1"></div><div class="trilho" data-t="2"></div><div class="trilho" data-t="3"></div>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="wrap topo__in">
+    <a class="marca" href="#conteudo" aria-label="Vitor Oliveira, início">
+      <span class="marca__icone" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="marca__nome">Vitor Oliveira</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#metodo">Como trabalho</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="acoes-topo">
+      <a class="btn btn--sec btn--sm btn--cv" href="#" download>Currículo (PDF)</a>
+      <button class="btn-icone" id="temaBtn" type="button" aria-label="Alternar tema claro e escuro">
+        <svg class="ico-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="ico-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="btn-icone menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="wrap">
+      <div class="hero__grade">
+        <div>
+          <p class="selo"><span class="selo__luz" aria-hidden="true"></span>Formando em dez/2026 · aberto a vagas júnior</p>
+          <p class="meta-linha mono">
+            <span>São Paulo, SP</span><span>Estágio na ControlXRM</span><span>C# · .NET · React · SQL Server</span>
+          </p>
+          <h1 id="h-hero">Vitor Oliveira<span class="ponto">.</span></h1>
+          <p class="cargo"><b>Desenvolvedor Full Stack (estágio)</b> · .NET, React e SQL Server</p>
+          <p class="valor">Ajudo a transformar etapas feitas em planilhas e e-mails em produto web, com API em .NET, front-end em React e SQL Server.</p>
+          <p class="apoio">Na ControlXRM, atuo nas duas camadas de um novo catálogo de espaços comerciais para shoppings e aeroportos. Nos projetos pessoais, construo de jogos multiplayer a IoT.</p>
+          <div class="ctas">
+            <a class="btn btn--prim" href="#projetos">Ver projetos
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+            <a class="btn btn--sec" href="#" download>Baixar currículo</a>
+            <a class="btn btn--fantasma" href="#contato">Enviar e-mail</a>
+          </div>
+        </div>
+
+        <aside class="setlist" aria-label="Atalhos para os projetos em destaque">
+          <div class="setlist__cab">
+            <img src="../assets/profile.jpg" alt="Foto de Vitor Oliveira" width="44" height="44">
+            <div><strong>Setlist</strong><span class="mono">4 projetos · do jogo ao IoT</span></div>
+          </div>
+          <ol>
+            <li><a href="#p-riffrush"><span class="setlist__n">01</span><span class="setlist__t">RiffRush<small>Jogo de ritmo multiplayer em tempo real</small></span><span class="setlist__tag">Rust · React</span></a></li>
+            <li><a href="#p-tcc"><span class="setlist__n">02</span><span class="setlist__t">Iluminação adaptativa<small>TCC · IoT com ESP32 e MQTT</small></span><span class="setlist__tag">C++ · Python</span></a></li>
+            <li><a href="#p-riftlytics"><span class="setlist__n">03</span><span class="setlist__t">Riftlytics<small>Análise de jogadores com IA</small></span><span class="setlist__tag">Next.js</span></a></li>
+            <li><a href="#p-pdf"><span class="setlist__n">04</span><span class="setlist__t">Leitor de PDF<small>Leitura acessível, 100% local</small></span><span class="setlist__tag">React · TS</span></a></li>
+          </ol>
+          <div class="setlist__pe mono"><span>LinkedIn · GitHub</span><a href="#contato">contato ↓</a></div>
+        </aside>
+      </div>
+
+      <!-- Provas -->
+      <div class="provas" aria-label="Provas rápidas">
+        <ul>
+          <li><span class="provas__num">SaaS <em>B2B</em></span><p>Em produção para aeroportos e shoppings</p></li>
+          <li><span class="provas__num">0 <em>→</em> 1</span><p>Novo produto do zero: API .NET + React</p></li>
+          <li><span class="provas__num"><em>1.100+</em> testes</span><p>Jogo multiplayer open source no ar (riffrush.com.br)</p></li>
+          <li><span class="provas__num"><em>304</em> testes</span><p>TCC com testes automatizados</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="secao" id="projetos" aria-labelledby="h-proj">
+    <div class="wrap">
+      <div class="secao__cab">
+        <span class="faixa">Faixa 01 · Projetos em destaque</span>
+        <h2 id="h-proj">Produto completo, não exercício de curso</h2>
+        <p>Cada projeto mostra o problema, a minha parte e como verifiquei que funciona.</p>
+      </div>
+
+      <article class="destaque" id="p-riffrush" aria-labelledby="h-rr">
+        <div class="palco">
+          <img class="palco__arte" src="../assets/riffrush_personagens.png" width="1500" height="700" alt="Arte dos cinco personagens jogáveis do RiffRush em poses de dança, sobre fundo escuro">
+          <div class="palco__trilhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="palco__hit" aria-hidden="true"></div>
+          <span class="palco__selo">No ar · open source · equipe de 4</span>
+          <img class="palco__logo" src="../assets/riffrush_logo.png" alt="" width="612" height="382">
+        </div>
+        <div class="destaque__corpo">
+          <div class="destaque__a">
+          <div class="destaque__titulo">
+            <span class="mono" style="color:var(--muted)">01 · Jogo multiplayer</span>
+          </div>
+          <h3 id="h-rr">RiffRush</h3>
+          <p class="destaque__sintese">Um jogo que virou laboratório de sistemas em tempo real.</p>
+          <p class="destaque__desc">Jogo de ritmo para até 4 pessoas, em LAN ou online, em que o celular vira controle. Dois modos (Rock, com 5 trilhos, e Mania, com teclas verticais), contas, XP, ranking, amigos e chat. Roda em desktop, web e celular.</p>
+          <div class="links">
+            <a class="btn btn--prim btn--sm" href="https://riffrush.com.br" target="_blank" rel="noopener">Jogar <span class="sr-only">(riffrush.com.br, abre em nova aba)</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            <a class="btn btn--sec btn--sm" href="#">Código <span class="placeholder">[PREENCHER]</span></a>
+            <a class="btn btn--fantasma btn--sm" href="#">Post no LinkedIn <span class="placeholder">[PREENCHER]</span></a>
+          </div>
+          </div>
+          <div class="destaque__b">
+
+          <dl class="metricas">
+            <div class="metrica"><dt class="sr-only">Testes automatizados</dt><dd style="margin:0"><b>1.100+</b><span>testes automatizados</span></dd></div>
+            <div class="metrica"><dt class="sr-only">Jogadores simultâneos</dt><dd style="margin:0"><b>100+</b><span>jogadores simultâneos</span></dd></div>
+            <div class="metrica"><dt class="sr-only">Equipe</dt><dd style="margin:0"><b>4 devs</b><span>na equipe</span></dd></div>
+            <div class="metrica"><dt class="sr-only">Commits do Vitor</dt><dd style="margin:0"><b>423</b><span>commits meus · maior contribuidor</span></dd></div>
+          </dl>
+
+          <ul class="pontos">
+            <li><strong>Um motor, dois lados.</strong> O motor da partida é um crate Rust que roda em WASM no jogo e no servidor; a API rejoga o replay antes de liberar XP e ranking, com testes de paridade nota por nota.</li>
+            <li><strong>Tempo real que escala.</strong> WebSocket sobre Cloudflare Workers com Durable Objects (cada sala com o próprio estado); autenticação no handshake, nunca na URL; na LAN o app vira servidor e os amigos entram por QR code.</li>
+            <li><strong>API em Rust com arquitetura hexagonal</strong>, login Google (OAuth2 + JWT), OpenAPI e TDD.</li>
+          </ul>
+
+          <ul class="chip-lista" aria-label="Stack">
+            <li class="chip">Tauri 2</li><li class="chip">React 19</li><li class="chip">TypeScript</li><li class="chip">Rust · axum</li><li class="chip">WebAssembly</li><li class="chip">PostgreSQL</li><li class="chip">Cloudflare Workers</li>
+          </ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="cards">
+        <article class="card" id="p-tcc" aria-labelledby="h-tcc">
+          <span class="nota" aria-hidden="true"></span>
+          <div class="card__midia"><img src="../assets/tcc_painel_monitoramento.jpg" width="1510" height="665" alt="Painel web de monitoramento mostrando o estado e a intensidade de luz de cada poste"></div>
+          <div class="acerto" aria-hidden="true"></div>
+          <div class="card__corpo">
+            <span class="card__tipo mono">02 · TCC · IoT</span>
+            <h3 id="h-tcc">Iluminação pública adaptativa</h3>
+            <p>Prova de conceito para São Paulo: o movimento da via define a luz de cada poste, sem ficar abaixo da norma NBR 5101.</p>
+            <p class="card__parte"><b>Minha parte (trio):</b> firmware ESP32, MQTT com TLS, nuvem e banco.</p>
+            <div class="card__prova"><span>304 testes</span><span>0 violações da norma</span></div>
+            <ul class="chip-lista" aria-label="Stack"><li class="chip">C++ · ESP32</li><li class="chip">MQTT</li><li class="chip">FastAPI</li><li class="chip">PostgreSQL</li></ul>
+            <div class="links">
+              <a class="link-seta" href="https://tcc-2-pi.vercel.app" target="_blank" rel="noopener">Demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <a class="link-seta" href="#">Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="p-riftlytics" aria-labelledby="h-rift">
+          <span class="nota" aria-hidden="true"></span>
+          <div class="card__midia">
+            <div class="riftlytics-arte" role="img" aria-label="Riftlytics, marca tipográfica (sem captura de tela)">
+              <b>Riftlytics</b><span>riftlytics.vercel.app · [PREENCHER captura]</span>
+            </div>
+          </div>
+          <div class="acerto" aria-hidden="true"></div>
+          <div class="card__corpo">
+            <span class="card__tipo mono">03 · Full stack · em produção</span>
+            <h3 id="h-rift">Riftlytics</h3>
+            <p>Análise de jogadores de League of Legends: IA (Gemini) gera insights de desempenho e de compatibilidade de duo.</p>
+            <p class="card__parte"><b>Destaque técnico:</b> Next.js de ponta a ponta, com Prisma e CI.</p>
+            <div class="card__prova"><span>~40 testes</span><span>CI</span></div>
+            <ul class="chip-lista" aria-label="Stack"><li class="chip">Next.js</li><li class="chip">PostgreSQL</li><li class="chip">Prisma</li><li class="chip">Gemini</li></ul>
+            <div class="links">
+              <a class="link-seta" href="https://riftlytics.vercel.app" target="_blank" rel="noopener">Ao vivo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <a class="link-seta" href="#">Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="p-pdf" aria-labelledby="h-pdf">
+          <span class="nota" aria-hidden="true"></span>
+          <div class="card__midia"><img src="../assets/project_pdf_reader_reading_mode.png" width="1387" height="885" alt="Leitor de PDF em modo de leitura escuro, com painel de aparência para fonte, tamanho e espaçamento"></div>
+          <div class="acerto" aria-hidden="true"></div>
+          <div class="card__corpo">
+            <span class="card__tipo mono">04 · Front-end · acessibilidade</span>
+            <h3 id="h-pdf">Leitor de PDF customizável</h3>
+            <p>Cores, fontes (até OpenDyslexic), espaçamento e modo ebook. Nada sai do navegador.</p>
+            <p class="card__parte"><b>Destaque técnico:</b> pdf.js em Web Worker e renderização preguiçosa.</p>
+            <div class="card__prova"><span>272 páginas sem processar tudo</span></div>
+            <ul class="chip-lista" aria-label="Stack"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">pdf.js</li></ul>
+            <div class="links">
+              <a class="link-seta" href="#">Estudo de caso <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              <a class="link-seta" href="#">Código</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="arquivo">
+        <p><b>Também:</b> Kanban Insights (métricas de fluxo do Trello com previsão Monte Carlo, roda local), The Fallen Piolin (jogo 2D em Java) e o arquivo de projetos de curso.</p>
+        <a class="link-seta" href="#">Ver todos os projetos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section class="secao" id="experiencia" aria-labelledby="h-exp">
+    <div class="wrap">
+      <div class="secao__cab">
+        <span class="faixa">Faixa 02 · Experiência</span>
+        <h2 id="h-exp">Onde eu trabalho hoje</h2>
+      </div>
+      <div class="exp">
+        <div class="exp__lado">
+          <img class="exp__logo" src="../assets/controlxrm-logo.jpg" alt="Logo da ControlXRM" width="56" height="56">
+          <h3>ControlXRM</h3>
+          <p>Desenvolvedor Full Stack · Estágio</p>
+          <p class="exp__data mono">abr/2026 – hoje · São Paulo</p>
+        </div>
+        <div class="exp__corpo">
+          <ul class="pontos">
+            <li>Integro o time reduzido que constrói <strong>do zero um catálogo sob demanda de espaços comerciais</strong>, com API em .NET e front-end em React, atuando nas duas camadas.</li>
+            <li>Participo do <strong>fluxo de captação dentro da aplicação</strong>: análise dos espaços, envio de documentos e geração da proposta de loja, que dá origem ao contrato.</li>
+            <li>Contribuo com <strong>login compartilhado via Redis</strong> entre aplicações, multi-tenant e acesso sem senha por código enviado por e-mail.</li>
+            <li>Evoluo e corrijo funcionalidades do <strong>SaaS B2B principal</strong> (C#, .NET, Razor, SQL Server), usado por operadores de aeroportos e shoppings, em Scrum.</li>
+          </ul>
+          <ul class="chip-lista" aria-label="Stack de trabalho">
+            <li class="chip">C#</li><li class="chip">.NET</li><li class="chip">Razor</li><li class="chip">React</li><li class="chip">SQL Server</li><li class="chip">Redis</li><li class="chip">AWS</li><li class="chip">Scrum</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO EU TRABALHO -->
+  <section class="secao" id="metodo" aria-labelledby="h-met">
+    <div class="wrap">
+      <div class="secao__cab">
+        <span class="faixa">Faixa 03 · Como eu trabalho</span>
+        <h2 id="h-met">Três hábitos que aparecem em todo projeto</h2>
+      </div>
+      <ol class="metodo">
+        <li>
+          <span class="metodo__n">01</span>
+          <h3>Especificação antes do código</h3>
+          <p>Casos de uso e decisões registradas antes de implementar: o Organizador tem 11 ADRs, e o TCC definiu critérios antes de cada experimento.</p>
+        </li>
+        <li>
+          <span class="metodo__n">02</span>
+          <h3>Privacidade como requisito</h3>
+          <p>O dado não sai da máquina sem motivo. O Leitor de PDF e o Kanban Insights rodam inteiros no navegador ou localmente.</p>
+        </li>
+        <li>
+          <span class="metodo__n">03</span>
+          <h3>Decisões e limites declarados</h3>
+          <p>Cada escolha vem com a alternativa descartada, inclusive o que não funcionou: o estudo de caso do Leitor e a hipótese não sustentada do TCC estão publicados.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section class="secao" id="eventos" aria-labelledby="h-ev">
+    <div class="wrap">
+      <div class="secao__cab">
+        <span class="faixa">Faixa 04 · Eventos</span>
+        <h2 id="h-ev">Fora da tela</h2>
+      </div>
+      <article class="evento">
+        <img src="../assets/activity_jornadas_icet_1.jpg" alt="Vitor no estande das Jornadas de Tecnologia do ICET apresentando o RiffRush" width="800" height="600" loading="lazy">
+        <div class="evento__txt">
+          <span class="mono" style="color:var(--muted)">2026 · ICET</span>
+          <h3>Jornadas de Tecnologia 2026</h3>
+          <p>Apresentei o RiffRush no estande do evento. [PREENCHER: uma linha sobre o que o público testou]</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="contato" id="contato" aria-labelledby="h-cta">
+    <div class="trilhos-cta" aria-hidden="true"><div><span></span><span></span><span></span><span></span></div></div>
+    <div class="wrap contato__in">
+      <span class="faixa">Faixa final · Contato</span>
+      <h2 id="h-cta">Tem uma vaga ou um projeto em .NET e React?</h2>
+      <p>Mande uma mensagem e eu explico qualquer projeto desta página em detalhe.</p>
+      <div class="contato__email">
+        <a class="btn btn--prim" href="mailto:contato@exemplo.com">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 5 6-5"/></svg>
+          Enviar e-mail</a>
+        <button class="btn btn--sec" type="button" id="copiarBtn" data-email="contato@exemplo.com">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+          Copiar e-mail</button>
+        <a class="btn btn--sec" href="#" download>Baixar currículo</a>
+      </div>
+      <p class="copiado" id="copiadoMsg" role="status" aria-live="polite"></p>
+      <p class="contato__aviso">E-mail de exemplo: <code>contato@exemplo.com</code> [PREENCHER com o real]</p>
+      <div class="contato__redes">
+        <a class="link-seta" href="#">LinkedIn <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        <a class="link-seta" href="#">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape__in">
+    <p class="mono">© 2026 Vitor Oliveira · São Paulo</p>
+    <div class="eg-controles" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+      <button class="toggle-eg" type="button" id="egBtn" aria-pressed="true">
+        <span class="toggle-eg__trilho" aria-hidden="true"></span>
+        Trilhos interativos
+      </button>
+      <span class="mono" id="egDica">Tecle <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd></span>
+    </div>
+  </div>
+</footer>
+
+<div class="combo-hud" id="hud" aria-hidden="true">combo <b id="hudN">0</b></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // Tema
+  document.getElementById('temaBtn').addEventListener('click', function () {
+    var novo = root.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+    root.setAttribute('data-tema', novo);
+    try { localStorage.setItem('tema', novo); } catch (e) {}
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    var salvo = null; try { salvo = localStorage.getItem('tema'); } catch (x) {}
+    if (!salvo) root.setAttribute('data-tema', e.matches ? 'escuro' : 'claro');
+  });
+
+  // Menu mobile
+  var menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+  menuBtn.addEventListener('click', function () {
+    var aberto = nav.classList.toggle('aberto');
+    menuBtn.setAttribute('aria-expanded', aberto);
+    menuBtn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { nav.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // Progresso de leitura
+  var barra = document.getElementById('comboBarra'), pend = false;
+  function prog() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    barra.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+    pend = false;
+  }
+  addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(prog); } }, { passive: true });
+  prog();
+
+  // Copiar e-mail
+  var copiar = document.getElementById('copiarBtn'), msg = document.getElementById('copiadoMsg');
+  copiar.addEventListener('click', function () {
+    var email = copiar.getAttribute('data-email');
+    function ok() { msg.textContent = 'E-mail copiado: ' + email; setTimeout(function () { msg.textContent = ''; }, 3000); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(email).then(ok, function () { msg.textContent = email; });
+    } else {
+      var t = document.createElement('textarea'); t.value = email; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { msg.textContent = email; }
+      t.remove();
+    }
+  });
+
+  // Easter egg: D F J K acendem os trilhos
+  var egBtn = document.getElementById('egBtn'), dica = document.getElementById('egDica');
+  var ligado = true;
+  try { ligado = localStorage.getItem('trilhos') !== 'off'; } catch (e) {}
+  function setEg(v) {
+    ligado = v; egBtn.setAttribute('aria-pressed', v); dica.style.visibility = v ? 'visible' : 'hidden';
+    try { localStorage.setItem('trilhos', v ? 'on' : 'off'); } catch (e) {}
+  }
+  setEg(ligado);
+  egBtn.addEventListener('click', function () { setEg(!ligado); });
+
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)');
+  var trilhos = document.querySelectorAll('.trilho');
+  var mapa = { d: 0, f: 1, j: 2, k: 3 };
+  var hud = document.getElementById('hud'), hudN = document.getElementById('hudN');
+  var combo = 0, ultimo = 0, hudT;
+
+  addEventListener('keydown', function (e) {
+    if (!ligado || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    var alvo = e.target;
+    if (alvo && (alvo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName))) return;
+    var i = mapa[(e.key || '').toLowerCase()];
+    if (i === undefined) return;
+    var tr = trilhos[i];
+    tr.classList.add('aceso');
+    setTimeout(function () { tr.classList.remove('aceso'); }, 120);
+    if (!reduz.matches) {
+      var n = document.createElement('span'); n.className = 'nota-cai'; tr.appendChild(n);
+      setTimeout(function () { n.remove(); }, 720);
+    }
+    var agora = Date.now();
+    combo = (agora - ultimo < 700) ? combo + 1 : 1; ultimo = agora;
+    hudN.textContent = combo; hud.classList.add('on');
+    clearTimeout(hudT); hudT = setTimeout(function () { hud.classList.remove('on'); }, 1200);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,16 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
 	ActivityCategory,
 	IActivityItem,
 } from 'src/app/interfaces/activities/activity-item.interface';
 import { DataService } from 'src/app/services/data.service';
+import { RouterLink } from '@angular/router';
 
 type ActivityFilter = 'Todos' | ActivityCategory;
 
 @Component({
-	selector: 'app-activities',
-	templateUrl: './activities.component.html',
-	styleUrls: ['./activities.component.css'],
+    selector: 'app-activities',
+    templateUrl: './activities.component.html',
+    styleUrls: ['./activities.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink]
 })
 export class ActivitiesComponent {
 	readonly activities: IActivityItem[];

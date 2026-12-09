@@ -1,0 +1,26 @@
+@let e = dados();
+<section class="secao" id="experiencia" aria-labelledby="h-exp">
+	<div class="wrap">
+		<div class="secao__cab">
+			<span class="faixa">{{ e.secao.faixa }}</span>
+			<h2 id="h-exp">{{ e.secao.titulo }}</h2>
+		</div>
+		<div class="exp">
+			<div class="exp__lado">
+				<img class="exp__logo" [src]="e.logo.src" [alt]="e.logo.alt" [width]="e.logo.width" [height]="e.logo.height" loading="lazy">
+				<h3>{{ e.empresa }}</h3>
+				<p>{{ e.cargo }}</p>
+				<p class="exp__data mono">{{ e.periodo }}</p>
+			</div>
+			<div class="exp__corpo">
+				<ul class="pontos">
+					@for (i of e.itens; track i) { <li>{{ i }}</li> }
+				</ul>
+				<ul class="chip-lista" aria-label="Stack de trabalho">
+					@for (t of e.tags; track t) { <li class="chip">{{ t }}</li> }
+				</ul>
+			</div>
+		</div>
+		<p class="formacao"><span class="mono">Formação</span> {{ e.formacao }}</p>
+	</div>
+</section>

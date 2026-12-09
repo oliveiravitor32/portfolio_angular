@@ -1,128 +1,160 @@
-.activities {
-	display: flex;
-	flex-direction: column;
-	gap: var(--sp-8);
-	max-width: 760px;
+/* Eventos: linha do tempo vertical sobre um trilho; cada evento é uma "nota" */
+.eventos {
+	display: grid;
+	gap: var(--s-7);
 }
 
-.activities__header {
-	display: flex;
-	flex-direction: column;
-	gap: var(--sp-3);
+.eventos__cab {
+	display: grid;
+	gap: var(--s-3);
 }
 
-.activities__title {
-	font-size: var(--font-size-title);
-	color: var(--text-primary);
+.eventos__rotulo {
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
 }
 
-.activities__subtitle {
-	font-size: var(--font-size-body);
-	color: var(--text-secondary);
+.eventos__titulo {
+	font-size: var(--t-hero);
+	font-stretch: 118%;
+	line-height: 1;
 }
 
-.activities__filters {
+.eventos__apoio {
+	font-size: var(--t-lg);
+	color: var(--text-2);
+}
+
+.eventos__filtros {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--sp-2);
+	gap: var(--s-2);
 }
 
-.activities__filter {
-	padding: var(--sp-1) var(--sp-3);
-	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-	font-size: var(--font-size-description);
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--text-secondary);
-	background: transparent;
-	border: 1px solid var(--border);
-	border-radius: 6px;
+.eventos__filtro {
+	min-height: 44px;
+	padding: 0 var(--s-4);
 	cursor: pointer;
-	transition:
-		color var(--transition-speed) var(--transition-timing),
-		background-color var(--transition-speed) var(--transition-timing);
 }
 
-.activities__filter:hover {
-	color: var(--text-primary);
+.eventos__filtro--ativo {
+	background: var(--text);
+	color: var(--bg);
+	border-color: var(--text);
 }
 
-.activities__filter--active {
-	color: var(--bg-primary);
-	background: var(--text-primary);
-	border-color: var(--text-primary);
-}
-
-.activities__list {
-	display: flex;
-	flex-direction: column;
+/* o trilho: linha vertical à esquerda, com uma nota em cada evento */
+.trilho {
+	position: relative;
+	display: grid;
+	gap: var(--s-6);
+	padding-left: var(--s-7);
 	list-style: none;
 }
 
-.activity + .activity {
-	border-top: 1px solid var(--border);
+.trilho::before {
+	content: "";
+	position: absolute;
+	left: 11px;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: var(--line);
 }
 
-/* Item compacto, no estilo de blog: título, hashtags, dados e resumo,
-   cada um com seu peso visual */
-.activity__link {
-	display: flex;
-	flex-direction: column;
-	gap: var(--sp-1);
-	padding: var(--sp-5) 0;
-	color: inherit;
-	text-decoration: none;
+.trilho__item {
+	position: relative;
+	max-width: none;
 }
 
-/* tipo da atividade antes do título, como uma etiqueta */
-.activity__heading {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--sp-2) var(--sp-3);
+.trilho__nota {
+	position: absolute;
+	left: calc(-1 * var(--s-7) + 2px);
+	top: var(--s-5);
+	width: 20px;
+	height: 8px;
+	border-radius: 2px;
+	background: var(--accent);
 }
 
-.activity__badge {
-	padding: 2px var(--sp-2);
-	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-	font-size: var(--font-size-tag);
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--text-secondary);
-	background: var(--bg-secondary);
-	border: 1px solid var(--border);
-	border-radius: 6px;
+.evento {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
 }
 
-.activity__title {
-	font-size: 1.25rem;
-	line-height: 1.3;
-	color: var(--text-primary);
-	transition: color var(--transition-speed) var(--transition-timing);
+.evento__foto {
+	display: block;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
 }
 
-.activity__link:hover .activity__title {
-	color: var(--accent);
+.evento__corpo {
+	display: grid;
+	align-content: start;
+	gap: var(--s-2);
+	padding: var(--s-5);
 }
 
-.activity__tags {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 var(--sp-3);
-	margin-top: var(--sp-1);
-	font-size: var(--font-size-tag);
-	font-weight: var(--font-weight-bold);
-	color: var(--text-secondary);
+.evento__meta,
+.evento__org {
+	color: var(--muted);
 }
 
-.activity__meta {
-	font-size: var(--font-size-description);
-	font-style: italic;
-	color: var(--text-secondary);
+.evento__titulo {
+	font-size: var(--t-xl);
+	line-height: 1.2;
 }
 
-.activity__summary {
-	margin-top: var(--sp-2);
-	line-height: 1.6;
-	color: var(--text-primary);
+/* o link cobre o card inteiro, mas o foco fica visível no card */
+.evento__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.evento__link:focus-visible {
+	outline: none;
+}
+
+.evento:focus-within {
+	outline: 2px solid var(--focus);
+	outline-offset: 3px;
+}
+
+.evento:hover .evento__titulo {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	text-decoration-thickness: 2px;
+}
+
+/* duas linhas de resumo, com o texto completo no post */
+.evento__resumo {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	font-size: var(--t-sm);
+	color: var(--text-2);
+}
+
+@media (max-width: 639px) {
+	.trilho {
+		padding-left: var(--s-6);
+	}
+
+	.trilho__nota {
+		left: calc(-1 * var(--s-6) + 2px);
+		width: 16px;
+	}
+
+	.evento {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.evento__foto {
+		height: auto;
+	}
 }

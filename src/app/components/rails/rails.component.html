@@ -1,0 +1,38 @@
+<div class="combo" aria-hidden="true">
+	<div class="combo__barra" [style.transform]="'scaleX(' + progresso() + ')'"></div>
+</div>
+
+<div class="trilhos" aria-hidden="true">
+	<div class="trilhos__grade">
+		@for (t of trilhos; track t) {
+			<div class="trilho" [class.aceso]="acesos()[t]">
+				@for (n of notas(); track n.id) {
+					@if (n.trilho === t) {
+						<span class="nota-cai"></span>
+					}
+				}
+			</div>
+		}
+	</div>
+</div>
+
+<div class="combo-hud" [class.on]="hudVisivel()" aria-hidden="true">
+	combo <b>{{ combo() }}</b>
+</div>
+
+<p class="sr-only" aria-live="polite">{{ aviso() }}</p>
+@if (aviso()) {
+	<p class="aviso mono" aria-hidden="true">{{ aviso() }}</p>
+}
+
+<dialog #dialogo class="atalhos" aria-labelledby="atalhos-titulo">
+	<h2 id="atalhos-titulo">Atalhos de teclado</h2>
+	<dl>
+		<div><dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Projetos, Experiência, Como trabalho, Contato (na página inicial)</dd></div>
+		<div><dt><kbd>T</kbd></dt><dd>Alternar tema claro e escuro</dd></div>
+		<div><dt><kbd>C</kbd></dt><dd>Copiar o e-mail</dd></div>
+		<div><dt><kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd></dt><dd>Tocar os trilhos (easter egg)</dd></div>
+		<div><dt><kbd>?</kbd></dt><dd>Abrir esta lista</dd></div>
+	</dl>
+	<button class="btn btn--sec btn--sm" type="button" (click)="fecharDialogo()">Fechar</button>
+</dialog>

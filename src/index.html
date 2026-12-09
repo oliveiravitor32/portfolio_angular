@@ -2,27 +2,40 @@
 <html lang="pt-BR">
 	<head>
 		<meta charset="utf-8" />
-		<title>Vitor Oliveira | Desenvolvedor Full Stack</title>
+		<title>Vitor Santos | Desenvolvedor Full Stack (.NET, React e SQL Server)</title>
 		<meta
 			name="description"
-			content="Portfólio de Vitor Oliveira, desenvolvedor full stack com C# / .NET, React, Angular e Spring Boot."
+			content="Ajudo a transformar etapas feitas em planilhas e e-mails em produto web, com API em .NET, front-end em React e SQL Server. Formando em dez/2026, aberto a vagas júnior."
 		/>
 		<meta property="og:type" content="website" />
 		<meta
 			property="og:title"
-			content="Vitor Oliveira | Desenvolvedor Full Stack"
+			content="Vitor Santos | Desenvolvedor Full Stack (.NET, React e SQL Server)"
 		/>
 		<meta
 			property="og:description"
-			content="Portfólio de Vitor Oliveira, desenvolvedor full stack com C# / .NET, React, Angular e Spring Boot."
+			content="Ajudo a transformar etapas feitas em planilhas e e-mails em produto web, com API em .NET, front-end em React e SQL Server. Formando em dez/2026, aberto a vagas júnior."
 		/>
+		<meta name="color-scheme" content="light dark" />
 		<base href="/" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			/* aplica o tema antes da primeira pintura, para não piscar */
+			(function () {
+				var t = null;
+				try {
+					t = localStorage.getItem('theme');
+				} catch (e) {}
+				if (t !== 'light' && t !== 'dark')
+					t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', t);
+			})();
+		</script>
 		<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..850&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
 			rel="stylesheet"
 		/>
 	</head>

@@ -1,0 +1,18 @@
+@let e = dados();
+<section class="secao" id="eventos" aria-labelledby="h-ev">
+	<div class="wrap">
+		<div class="secao__cab">
+			<span class="faixa">{{ e.secao.faixa }}</span>
+			<h2 id="h-ev">{{ e.secao.titulo }}</h2>
+		</div>
+		<article class="evento card">
+			<img [src]="e.imagem.src" [alt]="e.imagem.alt" [width]="e.imagem.width" [height]="e.imagem.height" loading="lazy" decoding="async">
+			<div class="evento__txt">
+				<span class="mono evento__data">{{ e.data }}</span>
+				<h3>{{ e.titulo }}</h3>
+				<p>{{ e.texto }}</p>
+				<a class="link-seta" [routerLink]="e.link.url">{{ e.link.label }}<span class="sr-only"> sobre {{ e.titulo }}</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+			</div>
+		</article>
+	</div>
+</section>
