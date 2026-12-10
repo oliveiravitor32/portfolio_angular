@@ -8,13 +8,13 @@ export const HomeData: IHomeData = {
 		nome: 'Vitor Santos',
 		cargo: 'Desenvolvedor Full Stack (estágio)',
 		cargoApoio: '.NET, React e SQL Server',
-		frase: 'Ajudo a transformar etapas feitas em planilhas e e-mails em produto web, com API em .NET, front-end em React e SQL Server.',
-		apoio: 'Na ControlXRM, atuo nas duas camadas de um novo catálogo de espaços comerciais para shoppings e aeroportos. Nos projetos pessoais, construo desde jogos multiplayer em tempo real até IoT.',
+		frase: 'Desenvolvo sistemas web em produção com C#, .NET, React e SQL Server, com experiência também em Angular e Spring Boot.',
+		apoio: 'Fora do trabalho, construí um jogo de ritmo multiplayer em tempo real, com motor em Rust/WebAssembly e mais de 1.100 testes, e um sistema IoT de iluminação pública com ESP32 e MQTT (meu TCC), além de ferramentas com IA, apps desktop e outros projetos web.',
 		ctaProjetos: 'Ver projetos',
 		ctaCurriculo: 'Baixar currículo',
 		ficha: {
 			titulo: 'perfil.md',
-			subtitulo: 'dev full stack · estágio',
+			subtitulo: 'full stack',
 			foto: {
 				src: 'assets/images/profile.webp',
 				alt: 'Foto de Vitor Santos',
@@ -22,7 +22,7 @@ export const HomeData: IHomeData = {
 				height: 72,
 			},
 			linhas: [
-				{ chave: 'agora', valor: 'estágio full stack na ControlXRM' },
+				{ chave: 'agora', valor: 'estágio dev full stack na ControlXRM' },
 				{ chave: 'formação', valor: 'Ciência da Computação, UNIP (dez/2026)' },
 				{ chave: 'stack', valor: 'C#, .NET, React, SQL Server' },
 				{ chave: 'procuro', valor: 'vaga júnior full stack' },

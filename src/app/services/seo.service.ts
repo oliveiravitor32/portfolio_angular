@@ -8,7 +8,7 @@ import { filter } from 'rxjs';
 export const SITE_URL = 'https://angular-portfolio-oliveiravitor32.vercel.app';
 export const DEFAULT_OG_IMAGE = 'assets/images/og-image.jpg';
 export const DEFAULT_DESCRIPTION =
-	'Ajudo a transformar etapas feitas em planilhas e e-mails em produto web, com API em .NET, front-end em React e SQL Server. Formando em dez/2026, aberto a vagas júnior.';
+	'Desenvolvedor full stack: C#, .NET, React e SQL Server. Projetos pessoais em Rust/WebAssembly, IoT e IA. Formando em dez/2026, aberto a vagas júnior.';
 
 export interface SeoData {
 	title: string;
