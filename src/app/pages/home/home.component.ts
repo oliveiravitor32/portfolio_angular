@@ -5,7 +5,6 @@ import { EventsTeaserComponent } from '../../components/events-teaser/events-tea
 import { ExperienceComponent } from '../../components/experience/experience.component';
 import { FeaturedComponent } from '../../components/featured/featured.component';
 import { HeroComponent } from '../../components/hero/hero.component';
-import { HowIWorkComponent } from '../../components/how-i-work/how-i-work.component';
 import { ProofStripComponent } from '../../components/proof-strip/proof-strip.component';
 import { DataService } from '../../services/data.service';
 import { SITE_URL } from '../../services/seo.service';
@@ -19,7 +18,6 @@ import { SITE_URL } from '../../services/seo.service';
 		ProofStripComponent,
 		FeaturedComponent,
 		ExperienceComponent,
-		HowIWorkComponent,
 		EventsTeaserComponent,
 		ContactCtaComponent,
 	],

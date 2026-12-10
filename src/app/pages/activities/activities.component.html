@@ -1,56 +1,30 @@
-<section class="eventos">
-  <header class="eventos__cab">
-    <p class="eventos__rotulo mono">Linha do tempo</p>
-    <h1 class="eventos__titulo">Eventos</h1>
-    <p class="eventos__apoio">
-      Apresentações, palestras e eventos de que participei, do mais recente ao mais antigo.
-    </p>
-  </header>
+<section class="activities">
+	<header class="activities__header">
+		<h1 class="activities__title">Atividades</h1>
+		<p class="activities__subtitle">
+			Eventos, apresentações e palestras de que participei.
+		</p>
+	</header>
 
-  @if (filters.length > 2) {
-    <div class="eventos__filtros" role="group" aria-label="Filtrar por tipo">
-      @for (filter of filters; track filter) {
-        <button
-          class="chip eventos__filtro"
-          [class.eventos__filtro--ativo]="activeFilter === filter"
-          [attr.aria-pressed]="activeFilter === filter"
-          type="button"
-          (click)="selectFilter(filter)"
-          >
-          {{ filter }}
-        </button>
-      }
-    </div>
-  }
+	@if (filters.length > 2) {
+		<div class="activities__filters" role="group" aria-label="Filtrar por tipo">
+			@for (filter of filters; track filter) {
+				<button
+					class="activities__filter"
+					[class.activities__filter--active]="activeFilter === filter"
+					[attr.aria-pressed]="activeFilter === filter"
+					type="button"
+					(click)="selectFilter(filter)"
+				>
+					{{ filter }}
+				</button>
+			}
+		</div>
+	}
 
-  <ol class="trilho" aria-label="Linha do tempo de eventos">
-    @for (activity of visibleActivities; track activity.slug) {
-      <li class="trilho__item">
-        <span class="trilho__nota" aria-hidden="true"></span>
-        <article class="evento card">
-          @if (activity.images?.length) {
-            <img
-              class="evento__foto"
-              [src]="activity.images![0].src"
-              alt=""
-              width="400"
-              height="300"
-              loading="lazy"
-            />
-          }
-          <div class="evento__corpo">
-            <p class="evento__meta mono">
-              <time [attr.datetime]="activity.date">{{ activity.period }}</time>
-              · {{ activity.category }}
-            </p>
-            <h2 class="evento__titulo">
-              <a class="evento__link" [routerLink]="['/eventos', activity.slug]">{{ activity.title }}</a>
-            </h2>
-            <p class="evento__resumo">{{ activity.summary }}</p>
-            <p class="evento__org mono">{{ activity.organization }}</p>
-          </div>
-        </article>
-      </li>
-    }
-  </ol>
+	<ul class="activities__list">
+		@for (activity of visibleActivities; track activity.slug) {
+			<li><app-activity-item [atividade]="activity" /></li>
+		}
+	</ul>
 </section>

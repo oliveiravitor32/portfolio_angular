@@ -10,6 +10,8 @@ import { IHomeData } from '../../interfaces/home/home-data.interface';
 export class ContactCtaComponent {
 	readonly dados = input.required<IHomeData['contato']>();
 	readonly curriculoUrl = input.required<string>();
+	/* na página de contato: texto sobre mim e título em h1 */
+	readonly sobre = input<string[]>([]);
 	readonly aviso = signal('');
 
 	private readonly document = inject(DOCUMENT);

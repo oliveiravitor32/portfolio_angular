@@ -101,18 +101,11 @@ export interface IHomeData {
 		tags: string[];
 		formacao: string;
 	};
-	metodo: {
+	atividades: {
 		secao: IHomeSecao;
-		itens: { titulo: string; texto: string; ondeVer: string }[];
-	};
-	eventos: {
-		secao: IHomeSecao;
-		data: string;
-		titulo: string;
-		texto: string;
-		imagem: IHomeImagem;
 		link: IHomeLink;
 	};
+	sobreMim: string[];
 	contato: {
 		secao: IHomeSecao;
 		email: string;

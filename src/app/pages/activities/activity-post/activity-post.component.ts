@@ -101,7 +101,7 @@ export class ActivityPostComponent
 		const activity = this._dataService.getActivity(slug);
 
 		if (!activity) {
-			this._router.navigate(['/eventos']);
+			this._router.navigate(['/atividades']);
 			return;
 		}
 
@@ -118,9 +118,9 @@ export class ActivityPostComponent
 		/* observa as seções depois que o texto da atividade é renderizado */
 		if (this.isBrowser) setTimeout(() => this.observeSections());
 		this._seo.update({
-			title: `${activity.title} · Eventos | Vitor Santos`,
+			title: `${activity.title} · Atividades | Vitor Santos`,
 			description: activity.summary,
-			path: `/eventos/${activity.slug}`,
+			path: `/atividades/${activity.slug}`,
 		});
 	}
 

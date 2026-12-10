@@ -17,7 +17,7 @@ import { ThemeService } from '../../services/theme.service';
 export const EMAIL = 'oliveiravitor327@gmail.com';
 
 const TECLAS_TRILHO: Record<string, number> = { d: 0, f: 1, j: 2, k: 3 };
-const SECOES = ['projetos', 'experiencia', 'metodo', 'contato'];
+const SECOES = ['projetos', 'experiencia', 'atividades', 'contato'];
 
 interface NotaCaindo {
 	id: number;

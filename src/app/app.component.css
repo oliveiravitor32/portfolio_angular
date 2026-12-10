@@ -11,9 +11,10 @@
 	z-index: 1;
 	flex: 1;
 	width: 100%;
-	max-width: var(--max-body-width);
+	/* mesma largura e margens do .wrap da home, em todas as páginas */
+	max-width: var(--largura);
 	margin: 0 auto;
-	padding: var(--s-7) 1.2rem 6rem;
+	padding: var(--s-7) var(--s-5) 6rem;
 }
 
 .main-container:focus {
@@ -22,6 +23,6 @@
 
 @media screen and (max-width: 768px) {
 	.main-container {
-		padding: var(--s-6) 1.7rem 6rem;
+		padding: var(--s-6) var(--s-5) 6rem;
 	}
 }

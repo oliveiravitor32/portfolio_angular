@@ -83,7 +83,7 @@
 }
 
 .toggle-eg[aria-pressed="true"] .toggle-eg__trilho {
-	background: #ff5c47;
+	background: var(--accent);
 }
 
 .toggle-eg[aria-pressed="true"] .toggle-eg__trilho::after {

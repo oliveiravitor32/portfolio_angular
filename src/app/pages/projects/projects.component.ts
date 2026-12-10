@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ProjectGalleryModalComponent } from 'src/app/components/project-gallery-modal/project-gallery-modal.component';
 import { IProjectItem } from 'src/app/interfaces/projects/project-item.interface';
 import { DataService } from 'src/app/services/data.service';
 
 interface ISetlistRow {
-	number: string;
 	slug: string;
 	project: IProjectItem;
 }
@@ -14,7 +14,7 @@ interface ISetlistRow {
 	templateUrl: './projects.component.html',
 	styleUrls: ['./projects.component.css'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [RouterLink],
+	imports: [RouterLink, ProjectGalleryModalComponent],
 })
 export class ProjectsComponent {
 	readonly stacks: string[];
@@ -22,6 +22,10 @@ export class ProjectsComponent {
 	readonly selectedStack = signal<string | null>(null);
 
 	private readonly rows: ISetlistRow[];
+
+	/* imagem atual do carrossel de cada projeto, por slug */
+	private readonly imageIndexes = signal<Record<string, number>>({});
+	readonly galleryRow = signal<ISetlistRow | null>(null);
 
 	readonly visibleRows = computed(() => {
 		const stack = this.selectedStack();
@@ -31,14 +35,27 @@ export class ProjectsComponent {
 	});
 
 	constructor(dataService: DataService) {
-		const toRow = (project: IProjectItem, index: number): ISetlistRow => ({
-			number: String(index + 1).padStart(2, '0'),
+		const toRow = (project: IProjectItem): ISetlistRow => ({
 			slug: dataService.getProjectSlug(project),
 			project,
 		});
 		this.rows = dataService.getSetlistProjects().map(toRow);
 		this.archive = dataService.getArchiveProjects().map(toRow);
 		this.stacks = dataService.getSetlistStacks();
+	}
+
+	imageIndex(row: ISetlistRow): number {
+		return this.imageIndexes()[row.slug] ?? 0;
+	}
+
+	goToImage(row: ISetlistRow, index: number): void {
+		const total = row.project.img_urls.length;
+		if (!total) return;
+		this.imageIndexes.update((map) => ({ ...map, [row.slug]: (index + total) % total }));
+	}
+
+	openGallery(row: ISetlistRow): void {
+		this.galleryRow.set(row);
 	}
 
 	selectStack(stack: string | null): void {

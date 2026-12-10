@@ -36,7 +36,6 @@ export const HomeData: IHomeData = {
 	},
 	provas: [
 		{ destaque: 'SaaS B2B', texto: 'SaaS B2B em produção para aeroportos e shoppings' },
-		{ destaque: '0 → 1', texto: 'Novo produto do zero: API .NET + React' },
 		{ destaque: '1.100+', texto: 'Jogo multiplayer open source com 1.100+ testes' },
 		{ destaque: '304', texto: 'TCC com 304 testes automatizados' },
 	],
@@ -150,7 +149,7 @@ export const HomeData: IHomeData = {
 			},
 		],
 		verTodos: { label: 'Ver todos os projetos', url: '/projetos', interno: true },
-		tambem: 'Kanban Insights, The Fallen Piolin, Organizador de Arquivos e o arquivo de projetos de curso.',
+		tambem: 'Kanban Insights, The Fallen Piolin, Organizador de Arquivos e os projetos de curso arquivados.',
 	},
 	experiencia: {
 		secao: { faixa: 'Faixa 02 · Experiência', titulo: 'Experiência' },
@@ -172,39 +171,16 @@ export const HomeData: IHomeData = {
 		tags: ['C#', '.NET', 'React', 'Razor', 'SQL Server', 'Redis', 'AWS', 'Scrum'],
 		formacao: 'Ciência da Computação · UNIP · formando em dez/2026',
 	},
-	metodo: {
-		secao: { faixa: 'Faixa 03 · Método', titulo: 'Como eu trabalho' },
-		itens: [
-			{
-				titulo: 'Especificação antes do código',
-				texto: 'Escrevo casos de uso e registro decisões antes de implementar, para que qualquer pessoa entenda o porquê.',
-				ondeVer: 'Organizador de Arquivos (11 ADRs), TCC',
-			},
-			{
-				titulo: 'Privacidade como requisito',
-				texto: 'O dado do usuário não sai da máquina sem motivo.',
-				ondeVer: 'Leitor de PDF, Kanban Insights',
-			},
-			{
-				titulo: 'Decisões e limites declarados',
-				texto: 'Cada escolha com a alternativa descartada, inclusive o que não funcionou.',
-				ondeVer: 'estudo de caso do Leitor, TCC (hipótese não sustentada publicada)',
-			},
-		],
+	atividades: {
+		secao: { faixa: 'Faixa 03 · Atividades', titulo: 'Atividades' },
+		link: { label: 'Ver todas as atividades', url: '/atividades', interno: true },
 	},
-	eventos: {
-		secao: { faixa: 'Faixa 04 · Eventos', titulo: 'Eventos' },
-		data: '2026 · ICET',
-		titulo: 'Jornadas de Tecnologia 2026 (ICET)',
-		texto: 'Apresentei o The Fallen Piolin no estande com o time.',
-		imagem: {
-			src: 'assets/images/activity_jornadas_icet_1.webp',
-			alt: 'Vitor e o time no estande das Jornadas de Tecnologia 2026 do ICET',
-			width: 800,
-			height: 600,
-		},
-		link: { label: 'Ler o post', url: '/eventos/jornadas-de-tecnologia-2026-icet', interno: true },
-	},
+	sobreMim: [
+		'Sou o Vitor, desenvolvedor full stack e estudante de Ciência da Computação na UNIP, com formatura em dezembro de 2026.',
+		'Desde abril de 2026 faço estágio full stack na ControlXRM. Lá evoluo o SaaS B2B usado por operadores de aeroportos e shoppings (C#, .NET, Razor e SQL Server) e faço parte do time que constrói do zero um novo produto com API em .NET e front-end em React.',
+		'Fora do trabalho, gosto de projetos que me tiram da zona de conforto: o RiffRush, jogo de ritmo multiplayer em Rust/WASM feito em equipe, com mais de 1.100 testes; o TCC de iluminação pública adaptativa com ESP32 e MQTT; e ferramentas como o Riftlytics e o leitor de PDF customizável.',
+		'Procuro uma vaga júnior onde eu possa continuar entregando produto de ponta a ponta, com especificação clara, testes e atenção a quem usa.',
+	],
 	contato: {
 		secao: {
 			faixa: 'Faixa final · Contato',

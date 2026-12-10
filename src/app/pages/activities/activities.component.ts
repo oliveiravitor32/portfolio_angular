@@ -4,7 +4,7 @@ import {
 	IActivityItem,
 } from 'src/app/interfaces/activities/activity-item.interface';
 import { DataService } from 'src/app/services/data.service';
-import { RouterLink } from '@angular/router';
+import { ActivityItemComponent } from 'src/app/components/activity-item/activity-item.component';
 
 type ActivityFilter = 'Todos' | ActivityCategory;
 
@@ -13,7 +13,7 @@ type ActivityFilter = 'Todos' | ActivityCategory;
     templateUrl: './activities.component.html',
     styleUrls: ['./activities.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLink]
+    imports: [ActivityItemComponent]
 })
 export class ActivitiesComponent {
 	readonly activities: IActivityItem[];

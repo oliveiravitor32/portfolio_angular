@@ -1,10 +1,10 @@
-<div class="wrap projetos">
+<div class="projetos">
 	<header class="projetos__cab">
 		<span class="faixa">Setlist completo</span>
 		<h1 class="projetos__titulo">Projetos</h1>
 		<p class="projetos__intro">
 			Do jogo multiplayer ao IoT: cada projeto com o tipo, a stack e um número que
-			comprova o que foi feito. Os projetos de curso ficam no arquivo, no fim da página.
+			comprova o que foi feito. Os projetos de curso ficam em Arquivados, no fim da página.
 		</p>
 	</header>
 
@@ -45,13 +45,46 @@
 	</p>
 
 	<div class="setlist-cols mono" aria-hidden="true">
-		<span>Nº</span><span>Projeto</span><span>Stack</span><span>Prova</span><span>Ano</span>
+		<span></span><span>Projeto</span><span>Stack</span><span>Prova</span><span>Ano</span>
 	</div>
 
 	<ol class="setlist-lista">
 		@for (row of visibleRows(); track row.slug) {
 			<li class="faixa-projeto">
-				<span class="faixa-projeto__n" aria-hidden="true">{{ row.number }}</span>
+				<div class="carrossel">
+					@if (row.project.img_urls.length) {
+						<button
+							type="button"
+							class="carrossel__imagem"
+							[attr.aria-label]="'Ampliar as imagens de ' + row.project.title"
+							(click)="openGallery(row)"
+						>
+							<img
+								[src]="row.project.img_urls[imageIndex(row)]"
+								[alt]="'Imagem do projeto ' + row.project.title"
+								loading="lazy"
+							/>
+						</button>
+						@if (row.project.img_urls.length > 1) {
+							<button type="button" class="carrossel__nav carrossel__nav--ant" aria-label="Imagem anterior" (click)="goToImage(row, imageIndex(row) - 1)">&#8249;</button>
+							<button type="button" class="carrossel__nav carrossel__nav--prox" aria-label="Próxima imagem" (click)="goToImage(row, imageIndex(row) + 1)">&#8250;</button>
+							<ul class="carrossel__pontos">
+								@for (img of row.project.img_urls; track $index) {
+									<li>
+										<button
+											type="button"
+											class="carrossel__ponto"
+											[class.carrossel__ponto--ativo]="$index === imageIndex(row)"
+											[attr.aria-label]="'Ir para a imagem ' + ($index + 1)"
+											[attr.aria-current]="$index === imageIndex(row)"
+											(click)="goToImage(row, $index)"
+										></button>
+									</li>
+								}
+							</ul>
+						}
+					}
+				</div>
 				<div class="faixa-projeto__nome">
 					<h2 class="faixa-projeto__titulo">
 						<a [routerLink]="['/projetos', row.slug]">{{ row.project.title }}</a>
@@ -125,7 +158,7 @@
 
 	<details class="arquivo-cursos">
 		<summary>
-			<span class="arquivo-cursos__titulo">Arquivo</span>
+			<span class="arquivo-cursos__titulo">Arquivados</span>
 			<span class="mono">{{ archive.length }} projetos de curso · 2022–2024</span>
 		</summary>
 		<p class="arquivo-cursos__intro">
@@ -150,3 +183,13 @@
 		</ol>
 	</details>
 </div>
+
+@if (galleryRow(); as row) {
+	<app-project-gallery-modal
+		[images]="row.project.img_urls"
+		[title]="row.project.title"
+		[startIndex]="imageIndex(row)"
+		(indexChanged)="goToImage(row, $event)"
+		(closed)="galleryRow.set(null)"
+	></app-project-gallery-modal>
+}

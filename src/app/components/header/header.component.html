@@ -6,10 +6,10 @@
 		</a>
 
 		<nav class="nav" id="nav-principal" [class.aberto]="menuAberto()" aria-label="Principal">
-			<a routerLink="/" fragment="projetos" (click)="menuAberto.set(false)">Projetos</a>
-			<a routerLink="/" fragment="experiencia" (click)="menuAberto.set(false)">Experiência</a>
-			<a routerLink="/eventos" (click)="menuAberto.set(false)">Eventos</a>
-			<a routerLink="/" fragment="contato" (click)="menuAberto.set(false)">Contato</a>
+			<a routerLink="/projetos" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Projetos</a>
+			<a routerLink="/experiencia" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Experiência</a>
+			<a routerLink="/atividades" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Atividades</a>
+			<a routerLink="/contato" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Contato</a>
 		</nav>
 
 		<div class="acoes">

@@ -1,9 +1,16 @@
 @let c = dados();
-<section class="contato" id="contato" aria-labelledby="h-cta">
+<section class="contato" [class.contato--pagina]="sobre().length" id="contato" aria-labelledby="h-cta">
 	<div class="contato__trilhos" aria-hidden="true"><div><span></span><span></span><span></span><span></span></div></div>
 	<div class="wrap contato__in">
 		<span class="faixa">{{ c.secao.faixa }}</span>
-		<h2 id="h-cta">{{ c.secao.titulo }}</h2>
+		@if (sobre().length) {
+			<h1 id="h-cta">{{ c.secao.titulo }}</h1>
+			<div class="contato__sobre">
+				@for (p of sobre(); track p) { <p>{{ p }}</p> }
+			</div>
+		} @else {
+			<h2 id="h-cta">{{ c.secao.titulo }}</h2>
+		}
 		<p>{{ c.secao.texto }}</p>
 		<div class="contato__botoes">
 			<a class="btn btn--prim" [href]="'mailto:' + c.email">

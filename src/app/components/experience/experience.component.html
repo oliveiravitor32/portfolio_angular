@@ -3,7 +3,7 @@
 	<div class="wrap">
 		<div class="secao__cab">
 			<span class="faixa">{{ e.secao.faixa }}</span>
-			<h2 id="h-exp">{{ e.secao.titulo }}</h2>
+			@if (pagina()) { <h1 id="h-exp">{{ e.secao.titulo }}</h1> } @else { <h2 id="h-exp">{{ e.secao.titulo }}</h2> }
 		</div>
 		<div class="exp">
 			<div class="exp__lado">

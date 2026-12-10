@@ -7,7 +7,7 @@ import {
 	viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { ThemeService } from '../../services/theme.service';
 
@@ -16,7 +16,7 @@ import { ThemeService } from '../../services/theme.service';
 	templateUrl: './header.component.html',
 	styleUrls: ['./header.component.css'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [RouterLink],
+	imports: [RouterLink, RouterLinkActive],
 	host: { '(document:keydown.escape)': 'fecharComEsc()' },
 })
 export class HeaderComponent {

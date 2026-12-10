@@ -26,7 +26,7 @@ export const serverRoutes: ServerRoute[] = [
 		},
 	},
 	{
-		path: 'eventos/:slug',
+		path: 'atividades/:slug',
 		renderMode: RenderMode.Prerender,
 		async getPrerenderParams() {
 			return inject(DataService)
@@ -34,6 +34,6 @@ export const serverRoutes: ServerRoute[] = [
 				.map((activity) => ({ slug: activity.slug }));
 		},
 	},
-	{ path: 'atividades/:slug', renderMode: RenderMode.Client },
+	{ path: 'eventos/:slug', renderMode: RenderMode.Client },
 	{ path: '**', renderMode: RenderMode.Prerender },
 ];

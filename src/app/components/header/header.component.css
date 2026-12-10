@@ -84,6 +84,11 @@
 	background: var(--bg-2);
 }
 
+/* página atual */
+.nav a.ativo {
+	color: var(--accent);
+}
+
 .acoes {
 	display: flex;
 	align-items: center;

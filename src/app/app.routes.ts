@@ -47,15 +47,43 @@ export const routes: Routes = [
 		],
 	},
 	{
-		path: 'eventos',
+		path: 'experiencia',
+		data: {
+			seo: {
+				title: 'Experiência | Vitor Santos',
+				description:
+					'Experiência profissional e formação de Vitor Santos, desenvolvedor full stack com .NET, React e SQL Server.',
+			},
+		},
+		loadComponent: () =>
+			import('./pages/experience/experience-page.component').then(
+				(m) => m.ExperiencePageComponent,
+			),
+	},
+	{
+		path: 'contato',
+		data: {
+			seo: {
+				title: 'Contato | Vitor Santos',
+				description:
+					'Fale com Vitor Santos, desenvolvedor full stack com .NET, React e SQL Server, aberto a vagas júnior.',
+			},
+		},
+		loadComponent: () =>
+			import('./pages/contact/contact-page.component').then(
+				(m) => m.ContactPageComponent,
+			),
+	},
+	{
+		path: 'atividades',
 		children: [
 			{
 				path: '',
 				data: {
 					seo: {
-						title: 'Eventos | Vitor Santos',
+						title: 'Atividades | Vitor Santos',
 						description:
-							'Eventos, apresentações e participações de Vitor Santos em jornadas acadêmicas e de tecnologia.',
+							'Eventos, apresentações e palestras de que Vitor Santos participou em jornadas acadêmicas e de tecnologia.',
 					},
 				},
 				loadComponent: () =>
@@ -73,8 +101,8 @@ export const routes: Routes = [
 		],
 	},
 	/* endereços antigos, que já foram compartilhados */
-	{ path: 'atividades', redirectTo: 'eventos', pathMatch: 'full' },
-	{ path: 'atividades/:slug', redirectTo: 'eventos/:slug' },
+	{ path: 'eventos', redirectTo: 'atividades', pathMatch: 'full' },
+	{ path: 'eventos/:slug', redirectTo: 'atividades/:slug' },
 	/* gerada no build e copiada para 404.html, que a Vercel serve com status 404 */
 	{
 		path: '404',
