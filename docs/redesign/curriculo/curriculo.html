@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitor Santos - Currículo</title>
+<!-- Fonte editável do currículo. Gerar o PDF com gerar.sh (Chrome headless). -->
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, Helvetica, sans-serif; font-size: 9.2pt; line-height: 1.32; color: #17141A; }
+  h1 { font-size: 21pt; margin: 0; letter-spacing: .2px; }
+  .cargo { font-size: 11pt; font-weight: 600; color: #4A4450; margin: 1px 0 4px; }
+  .contato { font-size: 9pt; color: #4A4450; }
+  .contato a { color: #17141A; text-decoration: none; }
+  header { border-bottom: 2px solid #C0281A; padding-bottom: 6px; margin-bottom: 6px; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; color: #C0281A; margin: 7px 0 2px; border-bottom: 1px solid #DDD6CA; padding-bottom: 1px; }
+  h3 { font-size: 10pt; margin: 5px 0 0; }
+  h3 .meta { font-weight: 400; color: #5F5866; }
+  .linha { display: flex; justify-content: space-between; }
+  p { margin: 2px 0; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1px 0; }
+  .stack { color: #5F5866; font-size: 8.8pt; margin-top: 1px; }
+  .link { font-size: 8.8pt; color: #4A4450; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vitor Santos</h1>
+  <div class="cargo">Desenvolvedor Full Stack (estágio) · .NET, React e SQL Server</div>
+  <div class="contato">São Paulo, SP · 11 98450-2461 · <a href="mailto:oliveiravitor327@gmail.com">oliveiravitor327@gmail.com</a><br>
+    <a href="https://www.linkedin.com/in/vitor-oliveira32">linkedin.com/in/vitor-oliveira32</a> · <a href="https://github.com/oliveiravitor32">github.com/oliveiravitor32</a> · <a href="https://angular-portfolio-oliveiravitor32.vercel.app">angular-portfolio-oliveiravitor32.vercel.app</a></div>
+</header>
+
+<h2>Resumo</h2>
+<p>Formando em Ciência da Computação (dez/2026), aberto a vagas júnior full stack. Ajudo a transformar etapas feitas em planilhas e e-mails em produto web, com API em .NET, front-end em React e SQL Server. Na ControlXRM, atuo nas duas camadas de um novo catálogo de espaços comerciais para shoppings e aeroportos. Nos projetos pessoais, construo de jogos multiplayer em tempo real a IoT.</p>
+
+<h2>Experiência</h2>
+<h3 class="linha"><span>ControlXRM · Estágio Desenvolvedor Full Stack</span><span class="meta">abr/2026 – atual · São Paulo</span></h3>
+<ul>
+  <li>Integro o time reduzido que constrói do zero um catálogo sob demanda de espaços comerciais, com API em .NET e front-end em React, atuando nas duas camadas.</li>
+  <li>Participo do fluxo de captação dentro da aplicação: análise dos espaços, envio de documentos e geração da proposta de loja, que dá origem ao contrato.</li>
+  <li>Contribuo com login compartilhado via Redis entre aplicações, multi-tenant e acesso sem senha por código enviado por e-mail; armazenamento de arquivos na AWS.</li>
+  <li>Evoluo e corrijo funcionalidades do SaaS B2B principal (C#, .NET, Razor, SQL Server), usado por operadores de aeroportos e shoppings, em Scrum.</li>
+</ul>
+<div class="stack">C# · .NET · React · Razor · SQL Server · Redis · AWS · Git · Scrum</div>
+
+<h2>Projetos</h2>
+<h3>RiffRush <span class="meta">· jogo de ritmo multiplayer open source · equipe de 4</span></h3>
+<ul>
+  <li>Jogo para até 4 pessoas, na rede local ou online, com o celular como controle; roda como app desktop, no navegador e no celular. 1.100+ testes automatizados, 100+ jogadores simultâneos, 423 commits meus.</li>
+  <li>Participei de todas as camadas, com foco no motor do jogo em Rust/WebAssembly (o mesmo código roda no jogo e no servidor, que rejoga cada partida ranqueada; testes de paridade nota por nota) e no multiplayer em tempo real (WebSocket sobre Cloudflare Workers com Durable Objects).</li>
+  <li>API hexagonal em Rust com login Google (OAuth2 + JWT) e TDD.</li>
+</ul>
+<div class="stack">Rust · WebAssembly · React 19 · Tauri 2 · Cloudflare Workers · PostgreSQL — <span class="link">riffrush.com.br · github.com/lucasherrerods/riffrush</span></div>
+
+<h3>Iluminação pública adaptativa <span class="meta">· TCC · IoT</span></h3>
+<ul>
+  <li>Prova de conceito para São Paulo: o movimento da via define a luz de cada poste, sem ficar abaixo da norma. Fiz firmware ESP32, MQTT com TLS, nuvem e banco.</li>
+  <li>304 testes automatizados e 0 violações da NBR 5101.</li>
+</ul>
+<div class="stack">C++ (ESP32) · MQTT · PostgreSQL — <span class="link">github.com/oliveiravitor32/TCC2</span></div>
+
+<h3>Riftlytics <span class="meta">· full stack · em produção</span></h3>
+<ul>
+  <li>App que analisa jogadores de League of Legends e usa IA para gerar insights de desempenho e compatibilidade de duo. ~40 testes e CI.</li>
+</ul>
+<div class="stack">Next.js · PostgreSQL · IA — <span class="link">riftlytics.vercel.app</span></div>
+
+<h3>Leitor de PDF customizável <span class="meta">· front-end · acessibilidade</span></h3>
+<ul>
+  <li>Cores, fontes (até OpenDyslexic) e espaçamento ajustáveis, com modo ebook. pdf.js em Web Worker e renderização preguiçosa: 272 páginas abrem sem processar tudo.</li>
+</ul>
+<div class="stack">React · TypeScript · pdf.js — <span class="link">github.com/oliveiravitor32/leitor-de-pdf-customizavel_react</span></div>
+
+<h2>Habilidades</h2>
+<p><b>Back-end:</b> C#, .NET, Razor, Rust, Java, Spring Boot, APIs REST, WebSocket<br>
+<b>Front-end:</b> React, TypeScript, JavaScript, Angular, Next.js<br>
+<b>Dados e infraestrutura:</b> SQL Server, PostgreSQL, Redis, AWS, Cloudflare Workers, Git<br>
+<b>Práticas:</b> Scrum, TDD, testes automatizados, registro de decisões (ADRs)</p>
+
+<h2>Formação</h2>
+<p class="linha"><span><b>Bacharelado em Ciência da Computação</b> · UNIP - Universidade Paulista</span><span>fev/2023 – dez/2026</span></p>
+
+<h2>Certificados e idiomas</h2>
+<p>Java COMPLETO: Programação Orientada a Objetos + Projetos (Udemy) · Angular Básico ao Avançado (Udemy) · Discover Programação Web (Rocketseat)<br>
+Inglês: intermediário</p>
+</body>
+</html>

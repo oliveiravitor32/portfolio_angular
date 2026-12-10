@@ -122,6 +122,17 @@ export class ReadmeService {
 			}
 		});
 
+		/* a página já tem o h1 com o nome do projeto: rebaixa um nível (h1→h2 ... h5→h6) */
+		doc.querySelectorAll('h1, h2, h3, h4, h5').forEach((heading) => {
+			const level = Number(heading.tagName[1]);
+			const demoted = doc.createElement(`h${level + 1}`);
+			demoted.innerHTML = heading.innerHTML;
+			for (const attr of Array.from(heading.attributes)) {
+				demoted.setAttribute(attr.name, attr.value);
+			}
+			heading.replaceWith(demoted);
+		});
+
 		return {
 			html: doc.body.innerHTML,
 			headings,

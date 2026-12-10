@@ -1,6 +1,18 @@
-import { Component, ElementRef, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { IconeRedeComponent } from '../../../components/icone-rede/icone-rede.component';
+import { isPlatformBrowser } from '@angular/common';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	ElementRef,
+	NgZone,
+	OnDestroy,
+	OnInit,
+	PLATFORM_ID,
+	inject,
+} from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
+import { SeoService } from '../../../services/seo.service';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { IProjectItem } from 'src/app/interfaces/projects/project-item.interface';
 import { DataService } from 'src/app/services/data.service';
@@ -9,19 +21,23 @@ import {
 	IReadmeHeading,
 	ReadmeService,
 } from 'src/app/services/readme.service';
+import { ProjectGalleryModalComponent } from '../../../components/project-gallery-modal/project-gallery-modal.component';
 
-type ReadmeState = 'loading' | 'ready' | 'error';
+type ReadmeState = 'loading' | 'ready' | 'error' | 'none';
 
 const IMAGE_WAIT_LIMIT_MS = 10000;
 
 @Component({
-	selector: 'app-project-post',
-	templateUrl: './project-post.component.html',
-	styleUrls: ['./project-post.component.css'],
+    selector: 'app-project-post',
+    templateUrl: './project-post.component.html',
+    styleUrls: ['./project-post.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [IconeRedeComponent, RouterLink, ProjectGalleryModalComponent]
 })
 export class ProjectPostComponent implements OnInit, OnDestroy {
 	project: IProjectItem | null = null;
 	repositoryName: string = '';
+	repositoryOwner: string = '';
 
 	readme: IReadme | null = null;
 	readmeState: ReadmeState = 'loading';
@@ -36,6 +52,8 @@ export class ProjectPostComponent implements OnInit, OnDestroy {
 	private frameRequested = false;
 	/* ignora a resposta de um projeto anterior se a rota mudar no meio */
 	private readmeRequestId = 0;
+	private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+	private readonly _seo = inject(SeoService);
 
 	constructor(
 		private readonly _route: ActivatedRoute,
@@ -57,6 +75,7 @@ export class ProjectPostComponent implements OnInit, OnDestroy {
 		this.routeSubscription = this._route.paramMap.subscribe((params) =>
 			this.loadProject(params.get('slug') ?? ''),
 		);
+		if (!this.isBrowser) return;
 		/* a rolagem não precisa disparar a detecção de mudanças a cada evento */
 		this._zone.runOutsideAngular(() =>
 			window.addEventListener('scroll', this.onScroll, { passive: true }),
@@ -64,7 +83,7 @@ export class ProjectPostComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		window.removeEventListener('scroll', this.onScroll);
+		if (this.isBrowser) window.removeEventListener('scroll', this.onScroll);
 		this.routeSubscription?.unsubscribe();
 		this.readmeSubscription?.unsubscribe();
 		this._title.setTitle(this.originalTitle);
@@ -106,8 +125,20 @@ export class ProjectPostComponent implements OnInit, OnDestroy {
 
 		this.project = project;
 		this.repositoryName = slug;
-		this._title.setTitle(`${project.title} · Projetos | Vitor Oliveira`);
-		this.loadReadme(project.code_url);
+		this.repositoryOwner = project.code_url?.split('/')[3] ?? '';
+		this._seo.update({
+			title: `${project.title} · Projetos | Vitor Santos`,
+			description: project.description,
+			path: `/projetos/${slug}`,
+			image: project.og_image,
+		});
+		/* o README vem do GitHub na hora: no build fica o spinner */
+		if (!project.code_url) {
+			this.readme = null;
+			this.readmeState = 'none';
+			return;
+		}
+		if (this.isBrowser) this.loadReadme(project.code_url);
 	}
 
 	private loadReadme(repositoryUrl: string): void {

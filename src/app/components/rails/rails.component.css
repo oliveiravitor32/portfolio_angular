@@ -1,0 +1,157 @@
+/* 4 pistas alinhadas à grade do conteúdo */
+.trilhos {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+	display: flex;
+	justify-content: center;
+}
+
+.trilhos__grade {
+	width: 100%;
+	max-width: var(--largura);
+	padding: 0 var(--s-5);
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+}
+
+.trilho {
+	position: relative;
+	border-left: 1px solid var(--lane);
+	transition: background-color 260ms ease-out;
+}
+
+.trilho:last-child {
+	border-right: 1px solid var(--lane);
+}
+
+.trilho.aceso {
+	background: var(--lane-hit);
+	transition-duration: 40ms;
+}
+
+.nota-cai {
+	position: absolute;
+	left: 50%;
+	top: -24px;
+	width: 44%;
+	height: 10px;
+	margin-left: -22%;
+	border-radius: 3px;
+	background: var(--accent);
+	opacity: 0.85;
+	animation: cair 700ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes cair {
+	to {
+		transform: translateY(105vh);
+		opacity: 0.2;
+	}
+}
+
+.combo-hud,
+.aviso {
+	position: fixed;
+	right: var(--s-4);
+	bottom: var(--s-4);
+	z-index: 70;
+	font-family: var(--f-mono);
+	font-size: var(--t-xs);
+	color: var(--text);
+	background: var(--surface);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--raio);
+	padding: var(--s-2) var(--s-3);
+	box-shadow: var(--shadow);
+	pointer-events: none;
+}
+
+.combo-hud {
+	opacity: 0;
+	transform: translateY(8px);
+	transition:
+		opacity var(--dur),
+		transform var(--dur);
+}
+
+.combo-hud.on {
+	opacity: 1;
+	transform: none;
+}
+
+.combo-hud b {
+	color: var(--accent);
+	font-size: var(--t-sm);
+}
+
+.aviso {
+	left: var(--s-4);
+	right: auto;
+}
+
+/* diálogo de atalhos */
+.atalhos {
+	margin: auto;
+	width: min(480px, calc(100vw - 2 * var(--s-4)));
+	padding: var(--s-5);
+	background: var(--surface);
+	color: var(--text);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--raio-lg);
+	box-shadow: var(--shadow);
+}
+
+.atalhos::backdrop {
+	background: rgba(17, 16, 20, 0.5);
+}
+
+.atalhos h2 {
+	font-size: var(--t-xl);
+	margin-bottom: var(--s-4);
+}
+
+.atalhos dl {
+	display: grid;
+	gap: var(--s-3);
+	margin-bottom: var(--s-5);
+}
+
+.atalhos dl div {
+	display: grid;
+	grid-template-columns: 7rem 1fr;
+	gap: var(--s-3);
+	align-items: baseline;
+}
+
+.atalhos dd {
+	font-size: var(--t-sm);
+	color: var(--text-2);
+}
+
+@media (max-width: 759px) {
+	.trilho:nth-child(n + 2) {
+		border-left-color: transparent;
+	}
+}
+
+@media (hover: none) and (pointer: coarse) {
+	.combo-hud,
+	.nota-cai {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nota-cai,
+	.combo-hud {
+		display: none;
+	}
+}
+
+@media print {
+	:host {
+		display: none;
+	}
+}

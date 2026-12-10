@@ -1,51 +1,98 @@
-/* Barra no pé da página, no mesmo estilo do header: largura total, borda e
-   conteúdo alinhado à mesma coluna do header */
-.footer {
-	display: flex;
-	justify-content: center;
-	width: 100%;
-	min-height: var(--header-height);
-	padding-block: var(--sp-3);
-	background-color: var(--bg-primary);
-	border-top: 1px solid var(--border);
+.rodape {
+	position: relative;
+	z-index: 1;
+	background: var(--stage);
+	color: #b9b3c0;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	padding: var(--s-5) 0 var(--s-6);
 }
 
-.footer__inner {
+.rodape__in {
 	display: flex;
-	align-items: center;
+	flex-wrap: wrap;
 	justify-content: space-between;
-	gap: var(--sp-4);
-	width: var(--max-body-width);
-	max-width: 100%;
-	padding: 0 1.2rem;
-	font-family: var(--font-family-ui);
+	align-items: center;
+	gap: var(--s-4);
 }
 
-.footer__copyright {
-	font-size: var(--font-size-description);
-	color: var(--text-secondary);
+.rodape__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s-2) var(--s-5);
+	font-size: var(--t-sm);
 }
 
-.footer__credits-link {
-	color: var(--text-primary);
-	transition: color var(--transition-speed) var(--transition-timing);
+.rodape a {
+	color: #eeebf1;
+	display: inline-block;
+	padding: var(--s-2) 0;
+	overflow-wrap: anywhere;
 }
 
-.footer__credits-link:hover {
-	color: var(--accent);
+.rodape a:hover {
+	text-decoration: underline;
 }
 
-@media screen and (max-width: 768px) {
-	.footer__inner {
-		flex-direction: column-reverse;
-		gap: var(--sp-3);
-		padding: 0 1.7rem;
-		text-align: center;
+.rodape :focus-visible {
+	outline-color: #8ab4ff;
+}
+
+.rodape kbd {
+	border-color: #5a5463;
+	color: #eeebf1;
+}
+
+.eg-controles {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--s-3) var(--s-5);
+}
+
+.toggle-eg {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s-2);
+	min-height: 44px;
+	cursor: pointer;
+	font-family: var(--f-mono);
+	font-size: var(--t-xs);
+	color: #b9b3c0;
+	background: none;
+}
+
+.toggle-eg__trilho {
+	width: 30px;
+	height: 16px;
+	border-radius: 999px;
+	background: #3e3946;
+	position: relative;
+	transition: background var(--dur);
+}
+
+.toggle-eg__trilho::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: #eeebf1;
+	transition: transform var(--dur);
+}
+
+.toggle-eg[aria-pressed="true"] .toggle-eg__trilho {
+	background: var(--accent);
+}
+
+.toggle-eg[aria-pressed="true"] .toggle-eg__trilho::after {
+	transform: translateX(14px);
+}
+
+/* o easter egg não existe em toque nem com movimento reduzido */
+@media (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+	.eg-controles {
+		display: none;
 	}
-}
-
-/* ícones menores, na escala do texto do header */
-:host ::ng-deep .social-links__icon {
-	width: 1.25rem;
-	height: 1.25rem;
 }

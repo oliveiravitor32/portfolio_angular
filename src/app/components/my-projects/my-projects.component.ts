@@ -1,12 +1,16 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { IProjectItem } from 'src/app/interfaces/projects/project-item.interface';
 import { IProjectsData } from 'src/app/interfaces/projects/projects-data.interface';
 import { DataService } from 'src/app/services/data.service';
+import { RouterLink } from '@angular/router';
+import { ProjectGalleryModalComponent } from '../project-gallery-modal/project-gallery-modal.component';
 
 @Component({
-	selector: 'app-my-projects',
-	templateUrl: './my-projects.component.html',
-	styleUrls: ['./my-projects.component.css'],
+    selector: 'app-my-projects',
+    templateUrl: './my-projects.component.html',
+    styleUrls: ['./my-projects.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink, ProjectGalleryModalComponent]
 })
 export class MyProjectsComponent implements OnInit {
 	@Input() limit: number = 0;

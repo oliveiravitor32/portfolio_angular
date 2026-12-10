@@ -1,4 +1,195 @@
-<section class="projects-section">
-	<h2 class="projects-section__title">Meus projetos</h2>
-	<app-my-projects></app-my-projects>
-</section>
+<div class="projetos">
+	<header class="projetos__cab">
+		<span class="faixa">Setlist completo</span>
+		<h1 class="projetos__titulo">Projetos</h1>
+		<p class="projetos__intro">
+			Do jogo multiplayer ao IoT: cada projeto com o tipo, a stack e um número que
+			comprova o que foi feito. Os projetos de curso ficam em Arquivados, no fim da página.
+		</p>
+	</header>
+
+	<div class="filtro" role="group" aria-labelledby="filtro-rotulo">
+		<p id="filtro-rotulo" class="filtro__rotulo mono">Filtrar por stack</p>
+		<ul class="filtro__lista">
+			<li>
+				<button
+					type="button"
+					class="filtro__chip"
+					[attr.aria-pressed]="selectedStack() === null"
+					(click)="selectStack(null)"
+				>
+					Todas
+				</button>
+			</li>
+			@for (stack of stacks; track stack) {
+				<li>
+					<button
+						type="button"
+						class="filtro__chip"
+						[attr.aria-pressed]="selectedStack() === stack"
+						(click)="selectStack(stack)"
+					>
+						{{ stack }}
+					</button>
+				</li>
+			}
+		</ul>
+	</div>
+
+	<p class="setlist-total mono" role="status" aria-live="polite">
+		{{ visibleRows().length }}
+		{{ visibleRows().length === 1 ? 'projeto' : 'projetos' }}
+		@if (selectedStack()) {
+			com {{ selectedStack() }}
+		}
+	</p>
+
+	<div class="setlist-cols mono" aria-hidden="true">
+		<span></span><span>Projeto</span><span>Stack</span><span>Prova</span><span>Ano</span>
+	</div>
+
+	<ol class="setlist-lista">
+		@for (row of visibleRows(); track row.slug) {
+			<li class="faixa-projeto">
+				<div class="carrossel">
+					@if (row.project.img_urls.length) {
+						<button
+							type="button"
+							class="carrossel__imagem"
+							[attr.aria-label]="'Ampliar as imagens de ' + row.project.title"
+							(click)="openGallery(row)"
+						>
+							<img
+								[src]="row.project.img_urls[imageIndex(row)]"
+								[alt]="'Imagem do projeto ' + row.project.title"
+								loading="lazy"
+							/>
+						</button>
+						@if (row.project.img_urls.length > 1) {
+							<button type="button" class="carrossel__nav carrossel__nav--ant" aria-label="Imagem anterior" (click)="goToImage(row, imageIndex(row) - 1)">&#8249;</button>
+							<button type="button" class="carrossel__nav carrossel__nav--prox" aria-label="Próxima imagem" (click)="goToImage(row, imageIndex(row) + 1)">&#8250;</button>
+							<ul class="carrossel__pontos">
+								@for (img of row.project.img_urls; track $index) {
+									<li>
+										<button
+											type="button"
+											class="carrossel__ponto"
+											[class.carrossel__ponto--ativo]="$index === imageIndex(row)"
+											[attr.aria-label]="'Ir para a imagem ' + ($index + 1)"
+											[attr.aria-current]="$index === imageIndex(row)"
+											(click)="goToImage(row, $index)"
+										></button>
+									</li>
+								}
+							</ul>
+						}
+					}
+				</div>
+				<div class="faixa-projeto__nome">
+					<h2 class="faixa-projeto__titulo">
+						<a [routerLink]="['/projetos', row.slug]">{{ row.project.title }}</a>
+					</h2>
+					<p class="faixa-projeto__tipo">
+						{{ row.project.type }}
+						@if (row.project.category === 'destaque') {
+							<span class="faixa-projeto__selo mono">destaque</span>
+						}
+					</p>
+					@if (row.project.team) {
+						<p class="faixa-projeto__equipe">
+							<span class="mono">{{ row.project.team }}:</span> {{ row.project.my_part }}
+						</p>
+					}
+				</div>
+				<ul class="faixa-projeto__stack tech-chips" aria-label="Stack">
+					@for (technology of row.project.technologies; track technology) {
+						<li class="tech-chip">{{ technology }}</li>
+					}
+				</ul>
+				<p class="faixa-projeto__prova">
+					@if (row.project.proof) {
+						<span class="sr-only">Prova: </span>{{ row.project.proof }}
+					}
+				</p>
+				<p class="faixa-projeto__ano mono">
+					<span class="sr-only">Ano: </span>{{ row.project.year }}
+				</p>
+				<ul class="faixa-projeto__links">
+					@if (row.project.case_study_slug) {
+						<li>
+							<a
+								class="link-seta"
+								[routerLink]="['/projetos', row.slug, 'estudo-de-caso']"
+								[attr.aria-label]="'Estudo de caso de ' + row.project.title"
+								>Estudo de caso</a
+							>
+						</li>
+					}
+					@if (row.project.demo_url) {
+						<li>
+							<a
+								class="link-seta"
+								[href]="row.project.demo_url"
+								target="_blank"
+								rel="noopener noreferrer"
+								[attr.aria-label]="'Demo de ' + row.project.title + ' (abre em nova aba)'"
+								><app-icone-rede [url]="row.project.demo_url" />Demo ↗</a
+							>
+						</li>
+					}
+					@if (row.project.code_url) {
+					<li>
+						<a
+							class="link-seta"
+							[href]="row.project.code_url"
+							target="_blank"
+							rel="noopener noreferrer"
+							[attr.aria-label]="'Código de ' + row.project.title + ' (abre em nova aba)'"
+							><app-icone-rede [url]="row.project.code_url" />Código ↗</a
+						>
+					</li>
+					}
+				</ul>
+			</li>
+		} @empty {
+			<li class="setlist-vazio">Nenhum projeto com essa stack.</li>
+		}
+	</ol>
+
+	<details class="arquivo-cursos">
+		<summary>
+			<span class="arquivo-cursos__titulo">Arquivados</span>
+			<span class="mono">{{ archive.length }} projetos de curso · 2022–2024</span>
+		</summary>
+		<p class="arquivo-cursos__intro">
+			Projetos feitos acompanhando cursos e tutoriais, quando eu estava aprendendo.
+			Ficam aqui como registro.
+		</p>
+		<ol class="arquivo-cursos__lista">
+			@for (row of archive; track row.slug) {
+				<li class="arquivo-item">
+					<div>
+						<h2 class="arquivo-item__titulo">
+							<a [routerLink]="['/projetos', row.slug]">{{ row.project.title }}</a>
+							<span class="chip">Curso</span>
+						</h2>
+						<p class="arquivo-item__desc">{{ row.project.description }}</p>
+					</div>
+					<p class="arquivo-item__meta mono">
+						{{ row.project.technologies.slice(0, 2).join(' · ') }} · {{ row.project.year }}
+					</p>
+				</li>
+			}
+		</ol>
+	</details>
+</div>
+
+@if (galleryRow(); as row) {
+	<app-project-gallery-modal
+		[images]="row.project.img_urls"
+		[title]="row.project.title"
+		[startIndex]="imageIndex(row)"
+		(indexChanged)="goToImage(row, $event)"
+		(closed)="galleryRow.set(null)"
+	></app-project-gallery-modal>
+}

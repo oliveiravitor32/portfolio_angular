@@ -1,7 +1,18 @@
-<div class="container">
-	<h1 class="container__title">404 - Página Não Encontrada</h1>
-	<p class="container__subtitle">
-		Desculpe, a página que você está procurando não foi encontrada.
+<section class="erro">
+	<div class="erro__palco" aria-hidden="true">
+		<span class="erro__nota erro__nota--1"></span>
+		<span class="erro__nota erro__nota--2"></span>
+		<span class="erro__nota erro__nota--3"></span>
+		<span class="erro__acerto"></span>
+	</div>
+	<p class="erro__codigo mono">Erro 404 · nota perdida</p>
+	<h1 class="erro__titulo">Página não encontrada</h1>
+	<p class="erro__texto">
+		O endereço pode ter mudado ou nunca ter existido. Os projetos e as atividades
+		continuam a um clique daqui.
 	</p>
-	<a class="container__link" routerLink="/">Voltar para a página inicial</a>
-</div>
+	<div class="erro__acoes">
+		<a class="btn btn--prim" routerLink="/">Ir para o início</a>
+		<a class="btn btn--sec" routerLink="/projetos">Ver projetos</a>
+	</div>
+</section>

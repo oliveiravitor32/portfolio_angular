@@ -2,7 +2,6 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--sp-8);
-	max-width: 760px;
 }
 
 .activities__header {
@@ -54,75 +53,12 @@
 }
 
 .activities__list {
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	gap: var(--sp-2);
 	list-style: none;
 }
 
-.activity + .activity {
-	border-top: 1px solid var(--border);
+.activities__list li {
+	max-width: none;
 }
 
-/* Item compacto, no estilo de blog: título, hashtags, dados e resumo,
-   cada um com seu peso visual */
-.activity__link {
-	display: flex;
-	flex-direction: column;
-	gap: var(--sp-1);
-	padding: var(--sp-5) 0;
-	color: inherit;
-	text-decoration: none;
-}
-
-/* tipo da atividade antes do título, como uma etiqueta */
-.activity__heading {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--sp-2) var(--sp-3);
-}
-
-.activity__badge {
-	padding: 2px var(--sp-2);
-	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-	font-size: var(--font-size-tag);
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--text-secondary);
-	background: var(--bg-secondary);
-	border: 1px solid var(--border);
-	border-radius: 6px;
-}
-
-.activity__title {
-	font-size: 1.25rem;
-	line-height: 1.3;
-	color: var(--text-primary);
-	transition: color var(--transition-speed) var(--transition-timing);
-}
-
-.activity__link:hover .activity__title {
-	color: var(--accent);
-}
-
-.activity__tags {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 var(--sp-3);
-	margin-top: var(--sp-1);
-	font-size: var(--font-size-tag);
-	font-weight: var(--font-weight-bold);
-	color: var(--text-secondary);
-}
-
-.activity__meta {
-	font-size: var(--font-size-description);
-	font-style: italic;
-	color: var(--text-secondary);
-}
-
-.activity__summary {
-	margin-top: var(--sp-2);
-	line-height: 1.6;
-	color: var(--text-primary);
-}

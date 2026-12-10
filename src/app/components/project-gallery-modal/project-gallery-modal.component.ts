@@ -1,20 +1,22 @@
 import {
-	AfterViewInit,
-	Component,
-	ElementRef,
-	EventEmitter,
-	HostListener,
-	Input,
-	OnDestroy,
-	OnInit,
-	Output,
-	ViewChild,
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+  ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 @Component({
-	selector: 'app-project-gallery-modal',
-	templateUrl: './project-gallery-modal.component.html',
-	styleUrls: ['./project-gallery-modal.component.css'],
+    selector: 'app-project-gallery-modal',
+    templateUrl: './project-gallery-modal.component.html',
+    styleUrls: ['./project-gallery-modal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ProjectGalleryModalComponent
 	implements OnInit, AfterViewInit, OnDestroy

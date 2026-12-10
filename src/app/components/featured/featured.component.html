@@ -1,0 +1,91 @@
+@let p = dados();
+@let d = p.destaque;
+<section class="secao" id="projetos" aria-labelledby="h-proj">
+	<div class="wrap">
+		<div class="secao__cab">
+			<span class="faixa">{{ p.secao.faixa }}</span>
+			<h2 id="h-proj">{{ p.secao.titulo }}</h2>
+			<p>{{ p.secao.texto }}</p>
+		</div>
+
+		<article class="destaque" id="p-riffrush" aria-labelledby="h-rr">
+			<div class="palco">
+				<!-- os dois modos do RiffRush: começa no Rock e gira para o Mania, como no jogo -->
+				<app-volvelle [imagens]="d.artes" [rotulos]="['Rock', 'Mania']" />
+				<span class="palco__selo mono">{{ d.selo }}</span>
+			</div>
+			<div class="destaque__corpo">
+				<div class="destaque__a">
+					<span class="mono destaque__tipo">{{ d.tipo }}</span>
+					<h3 id="h-rr">{{ d.titulo }}</h3>
+					<p class="destaque__sintese">{{ d.sintese }}</p>
+					<p class="destaque__desc">{{ d.texto }}</p>
+					<p class="destaque__parte"><b>Minha parte:</b> {{ d.minhaParte }}</p>
+					<div class="links">
+						@for (l of d.links; track l.url; let i = $index) {
+							<a class="btn btn--sm" [class.btn--prim]="i === 0" [class.btn--sec]="i > 0" [href]="l.url" target="_blank" rel="noopener"><app-icone-rede [url]="l.url" />{{ l.label }}<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+						}
+						<a class="btn btn--fantasma btn--sm" [routerLink]="d.estudoDeCaso.url">{{ d.estudoDeCaso.label }} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+					</div>
+				</div>
+				<div class="destaque__b">
+					<dl class="metricas">
+						@for (m of d.metricas; track m.rotulo) {
+							<div class="metrica"><dt>{{ m.rotulo }}</dt><dd>{{ m.valor }}</dd></div>
+						}
+					</dl>
+					<ul class="pontos">
+						@for (x of d.decisoes; track x.titulo) {
+							<li><strong>{{ x.titulo }}:</strong> {{ x.texto }}</li>
+						}
+					</ul>
+					<ul class="chip-lista" aria-label="Stack">
+						@for (t of d.stack; track t) { <li class="chip">{{ t }}</li> }
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<div class="cards">
+			@for (c of p.cards; track c.id) {
+				<article class="card" [id]="c.id" [attr.aria-labelledby]="'h-' + c.id">
+					<span class="nota" aria-hidden="true"></span>
+					<div class="card__midia">
+						@if (c.imagem; as img) {
+							<img [src]="img.src" [alt]="img.alt" [width]="img.width" [height]="img.height" loading="lazy" decoding="async">
+						} @else {
+							<div class="arte-tipo" aria-hidden="true"><b>{{ c.titulo }}</b><span>{{ c.arteLegenda }}</span></div>
+						}
+					</div>
+					<div class="acerto" aria-hidden="true"></div>
+					<div class="card__corpo">
+						<span class="card__tipo mono">{{ c.tipo }}</span>
+						<h3 [id]="'h-' + c.id">{{ c.titulo }}</h3>
+						<p>{{ c.texto }}</p>
+						@if (c.parte) { <p class="card__parte">{{ c.parte }}</p> }
+						@if (c.provas.length) {
+							<p class="card__prova"><span class="sr-only">Prova: </span>@for (pv of c.provas; track pv) { <span>{{ pv }}</span> }</p>
+						}
+						<ul class="chip-lista" aria-label="Tecnologias">
+							@for (t of c.tags; track t) { <li class="chip">{{ t }}</li> }
+						</ul>
+						<div class="links">
+							@for (l of c.links; track l.url) {
+								@if (l.interno) {
+									<a class="link-seta" [routerLink]="l.url">{{ l.label }}<span class="sr-only"> de {{ c.titulo }}</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+								} @else {
+									<a class="link-seta" [href]="l.url" target="_blank" rel="noopener"><app-icone-rede [url]="l.url" />{{ l.label }}<span class="sr-only"> de {{ c.titulo }}, abre em nova aba</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+								}
+							}
+						</div>
+					</div>
+				</article>
+			}
+		</div>
+
+		<div class="arquivo">
+			<p><b>Também:</b> {{ p.tambem }}</p>
+			<a class="link-seta" [routerLink]="p.verTodos.url">{{ p.verTodos.label }} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		</div>
+	</div>
+</section>

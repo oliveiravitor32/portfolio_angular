@@ -1,0 +1,15 @@
+@let e = dados();
+<section class="secao" id="atividades" aria-labelledby="h-ativ">
+	<div class="wrap">
+		<div class="secao__cab">
+			<span class="faixa">{{ e.secao.faixa }}</span>
+			<h2 id="h-ativ">{{ e.secao.titulo }}</h2>
+		</div>
+		<ul class="eventos-lista">
+			@for (a of atividades; track a.slug) {
+				<li><app-activity-item [atividade]="a" [nivel]="3" /></li>
+			}
+		</ul>
+		<a class="btn btn--sec eventos-todas" [routerLink]="e.link.url">{{ e.link.label }}</a>
+	</div>
+</section>

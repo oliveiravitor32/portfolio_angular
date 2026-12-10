@@ -1,15 +1,55 @@
-import { Component } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
+import { ContactCtaComponent } from '../../components/contact-cta/contact-cta.component';
+import { EventsTeaserComponent } from '../../components/events-teaser/events-teaser.component';
+import { ExperienceComponent } from '../../components/experience/experience.component';
+import { FeaturedComponent } from '../../components/featured/featured.component';
+import { HeroComponent } from '../../components/hero/hero.component';
+import { ProofStripComponent } from '../../components/proof-strip/proof-strip.component';
+import { DataService } from '../../services/data.service';
+import { SITE_URL } from '../../services/seo.service';
 
 @Component({
 	selector: 'app-home',
 	templateUrl: './home.component.html',
-	styleUrls: ['./home.component.css'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		HeroComponent,
+		ProofStripComponent,
+		FeaturedComponent,
+		ExperienceComponent,
+		EventsTeaserComponent,
+		ContactCtaComponent,
+	],
 })
-export class HomeComponent {
-	titleIntroduction: string = 'Breve introdução sobre mim';
-	descriptionIntroduction: string =
-		'Inicialmente, expresso meus agradecimentos por acessar o meu portfólio. Permita-me, então, apresentar-me. Tenho 20 anos e sou estudante de programação desde 2022, com foco no desenvolvimento front-end. Atualmente, estou matriculado no curso de Ciências da Computação na Universidade Paulista - UNIP. Busco ativamente uma oportunidade no mercado de trabalho para aprimorar minha trajetória profissional como desenvolvedor.';
+export class HomeComponent implements OnDestroy {
+	readonly dados = inject(DataService).getHomeData();
+	private readonly document = inject(DOCUMENT);
 
-	titleSocialMedia: string = 'Entre em contato';
-	descriptionSocialMedia: string = 'Você pode saber mais sobre mim em: ';
+	constructor() {
+		/* JSON-LD Person: sai no HTML do prerender; na hidratação reaproveita a tag */
+		const id = 'jsonld-person';
+		if (this.document.getElementById(id)) return;
+		const script = this.document.createElement('script');
+		script.id = id;
+		script.type = 'application/ld+json';
+		script.textContent = JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'Person',
+			name: 'Vitor Santos',
+			jobTitle: 'Desenvolvedor Full Stack',
+			url: SITE_URL + '/',
+			image: `${SITE_URL}/assets/images/profile.webp`,
+			knowsAbout: ['.NET', 'C#', 'React', 'Angular', 'SQL Server', 'TypeScript'],
+			sameAs: [
+				'https://www.linkedin.com/in/vitor-oliveira32',
+				'https://github.com/oliveiravitor32',
+			],
+		});
+		this.document.head.appendChild(script);
+	}
+
+	ngOnDestroy(): void {
+		this.document.getElementById('jsonld-person')?.remove();
+	}
 }

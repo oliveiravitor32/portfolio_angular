@@ -1,0 +1,36 @@
+@let activity = atividade();
+<a class="activity__link" [routerLink]="['/atividades', activity.slug]">
+	@if (activity.images?.length) {
+		<img
+			class="activity__image"
+			[src]="activity.images![0].src"
+			[alt]="activity.images![0].alt"
+			width="800"
+			height="600"
+			loading="lazy"
+			decoding="async"
+		/>
+	}
+	<div class="activity__content">
+		<div class="activity__heading">
+			<span class="activity__badge">{{ activity.category }}</span>
+			<!-- na home o título fica abaixo do h2 da seção -->
+			@if (nivel() === 3) {
+				<h3 class="activity__title">{{ activity.title }}</h3>
+			} @else {
+				<h2 class="activity__title">{{ activity.title }}</h2>
+			}
+		</div>
+		<p class="activity__meta">
+			{{ activity.period }} · {{ activity.organization }}
+		</p>
+		<p class="activity__summary">{{ activity.summary }}</p>
+		@if (activity.topics?.length) {
+			<p class="activity__tags">
+				@for (topic of activity.topics; track topic) {
+					<span>#{{ topic }}</span>
+				}
+			</p>
+		}
+	</div>
+</a>

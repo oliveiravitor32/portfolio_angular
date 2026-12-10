@@ -3,6 +3,8 @@ import { ActivitiesData } from '../data/activities-data';
 import { CaseStudiesData } from '../data/case-studies-data';
 import { EducationData } from '../data/education-data';
 import { ExperienceData } from '../data/experience-data';
+import { HomeData } from '../data/home-data';
+import { IHomeData } from '../interfaces/home/home-data.interface';
 import { ProjectsData } from '../data/projects-data';
 import { IActivityItem } from '../interfaces/activities/activity-item.interface';
 import { IEducationData } from '../interfaces/education/education-data.interface';
@@ -54,9 +56,36 @@ export class DataService {
 		return this.projectsData;
 	}
 
+	/* setlist: destaques e projetos; o arquivo de curso fica à parte */
+	getSetlistProjects(): IProjectItem[] {
+		return this.projectsData.projects.filter(
+			(project) => project.category !== 'curso',
+		);
+	}
+
+	getArchiveProjects(): IProjectItem[] {
+		return this.projectsData.projects.filter(
+			(project) => project.category === 'curso',
+		);
+	}
+
+	/* tecnologias do setlist, das mais usadas para as menos */
+	getSetlistStacks(): string[] {
+		const count = new Map<string, number>();
+		for (const project of this.getSetlistProjects()) {
+			for (const technology of project.technologies) {
+				count.set(technology, (count.get(technology) ?? 0) + 1);
+			}
+		}
+		return [...count.entries()]
+			.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
+			.map(([technology]) => technology);
+	}
+
 	/* o slug da página do projeto é o nome do repositório no GitHub */
 	getProjectSlug(project: IProjectItem): string {
-		return project.code_url.replace(/\/+$/, '').split('/').pop() ?? '';
+		if (project.slug) return project.slug;
+		return project.code_url?.replace(/\/+$/, '').split('/').pop() ?? '';
 	}
 
 	getProject(slug: string): IProjectItem | null {
@@ -108,4 +137,7 @@ export class DataService {
 		};
 	}
 
+	getHomeData(): IHomeData {
+		return HomeData;
+	}
 }

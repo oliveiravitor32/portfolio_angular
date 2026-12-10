@@ -1,27 +1,35 @@
+import { IconeRedeComponent } from '../../../components/icone-rede/icone-rede.component';
+import { isPlatformBrowser } from '@angular/common';
 import {
-	AfterViewChecked,
+	ChangeDetectionStrategy,
 	Component,
 	ElementRef,
 	NgZone,
 	OnDestroy,
 	OnInit,
+	PLATFORM_ID,
+	inject,
 } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
+import { SeoService } from '../../../services/seo.service';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import {
 	IActivityImage,
 	IActivityItem,
 } from 'src/app/interfaces/activities/activity-item.interface';
 import { DataService } from 'src/app/services/data.service';
+import { ProjectGalleryModalComponent } from '../../../components/project-gallery-modal/project-gallery-modal.component';
 
 @Component({
-	selector: 'app-activity-post',
-	templateUrl: './activity-post.component.html',
-	styleUrls: ['./activity-post.component.css'],
+    selector: 'app-activity-post',
+    templateUrl: './activity-post.component.html',
+    styleUrls: ['./activity-post.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [IconeRedeComponent, RouterLink, ProjectGalleryModalComponent]
 })
 export class ActivityPostComponent
-	implements OnInit, AfterViewChecked, OnDestroy
+	implements OnInit, OnDestroy
 {
 	/* id fixo da seção de pessoas, que entra no sumário depois das seções do texto */
 	readonly peopleSectionId = 'quem-fez-parte';
@@ -34,13 +42,10 @@ export class ActivityPostComponent
 	/* como no LinkedIn: a grade mostra até 5 fotos e a última indica quantas faltam */
 	private readonly maxVisibleImages = 5;
 
-	get visibleImages(): IActivityImage[] {
-		return (this.activity?.images ?? []).slice(0, this.maxVisibleImages);
-	}
-
-	get hiddenImagesCount(): number {
-		return (this.activity?.images?.length ?? 0) - this.visibleImages.length;
-	}
+	/* calculados ao carregar: getters criavam arrays novos a cada detecção (NG0956) */
+	visibleImages: IActivityImage[] = [];
+	hiddenImagesCount: number = 0;
+	tocItems: { id: string; title: string }[] = [];
 
 	galleryOpen: boolean = false;
 	galleryStartIndex: number = 0;
@@ -48,7 +53,8 @@ export class ActivityPostComponent
 	private readonly originalTitle: string;
 	private routeSubscription?: Subscription;
 	private sectionObserver?: IntersectionObserver;
-	private observedSlug: string = '';
+	private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+	private readonly _seo = inject(SeoService);
 
 	constructor(
 		private readonly _route: ActivatedRoute,
@@ -67,21 +73,6 @@ export class ActivityPostComponent
 		);
 	}
 
-	get tocItems(): { id: string; title: string }[] {
-		if (!this.activity) return [];
-		const items = this.activity.sections.map(({ id, title }) => ({ id, title }));
-		return this.activity.people?.length
-			? [...items, { id: this.peopleSectionId, title: 'Quem fez parte' }]
-			: items;
-	}
-
-	/* observa as seções depois que o texto da atividade é renderizado */
-	ngAfterViewChecked(): void {
-		if (this.activity && this.observedSlug !== this.activity.slug) {
-			this.observedSlug = this.activity.slug;
-			this.observeSections();
-		}
-	}
 
 	scrollToSection(event: Event, id: string): void {
 		event.preventDefault();
@@ -117,7 +108,21 @@ export class ActivityPostComponent
 
 		this.activity = activity;
 		this.imageSources = (activity.images ?? []).map((image) => image.src);
-		this._title.setTitle(`${activity.title} · Atividades | Vitor Oliveira`);
+		this.visibleImages = (activity.images ?? []).slice(0, this.maxVisibleImages);
+		this.hiddenImagesCount = (activity.images?.length ?? 0) - this.visibleImages.length;
+		const items = activity.sections.map(({ id, title }) => ({ id, title }));
+		this.tocItems = activity.people?.length
+			? [...items, { id: this.peopleSectionId, title: 'Quem fez parte' }]
+			: items;
+		/* a seção ativa começa definida antes da renderização, não depois dela (NG0100) */
+		this.activeSectionId = this.tocItems[0]?.id ?? '';
+		/* observa as seções depois que o texto da atividade é renderizado */
+		if (this.isBrowser) setTimeout(() => this.observeSections());
+		this._seo.update({
+			title: `${activity.title} · Atividades | Vitor Santos`,
+			description: activity.summary,
+			path: `/atividades/${activity.slug}`,
+		});
 	}
 
 	/* marca no sumário a seção que está no topo da área de leitura */
@@ -140,7 +145,5 @@ export class ActivityPostComponent
 		);
 
 		sections.forEach((section) => this.sectionObserver?.observe(section));
-		/* fora do ciclo atual de detecção, para não alterar o template já checado */
-		setTimeout(() => (this.activeSectionId = sections[0]?.id ?? ''));
 	}
 }
