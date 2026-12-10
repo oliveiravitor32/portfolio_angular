@@ -1,11 +1,12 @@
 <header class="topo">
 	<div class="wrap topo__in">
 		<a class="marca" routerLink="/" aria-label="Vitor Santos, início">
-			<span class="marca__icone" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+			<img class="marca__icone" src="favicon.svg" alt="" width="32" height="32">
 			<span class="marca__nome">Vitor Santos</span>
 		</a>
 
 		<nav class="nav" id="nav-principal" [class.aberto]="menuAberto()" aria-label="Principal">
+			<a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Início</a>
 			<a routerLink="/projetos" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Projetos</a>
 			<a routerLink="/experiencia" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Experiência</a>
 			<a routerLink="/atividades" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Atividades</a>

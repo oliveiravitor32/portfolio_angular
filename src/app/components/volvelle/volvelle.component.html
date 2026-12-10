@@ -1,0 +1,61 @@
+@let g = geometria();
+@let img = imagens();
+<div class="quadro" #quadro>
+	@if (medido()) {
+		<div class="volvelle" aria-hidden="true" [attr.data-girando]="girando() || null">
+			<div
+				class="disco"
+				[style.left.px]="g.esquerda"
+				[style.top.px]="g.topo"
+				[style.width.px]="g.raio * 2"
+				[style.height.px]="g.raio * 2"
+				[style.transform]="'rotate(' + (virada() ? 180 : 0) + 'deg)'"
+				[style.transition-duration.ms]="duracao"
+			>
+				@for (lado of [0, 1]; track lado) {
+					<!-- durante o giro as duas metades aparecem; parado, só a de cima -->
+					@if (girando() || virada() === (lado === 1)) {
+						<div class="metade-giro" [class.de-cabeca]="lado === 1">
+							<div class="metade" [style.height.px]="g.raio">
+								<img
+									[src]="img[lado].src"
+									alt=""
+									[style.left.px]="g.raio - g.largura / 2"
+									[style.top.px]="g.raio - g.altura"
+									[style.width.px]="g.largura"
+									[style.height.px]="g.altura"
+									decoding="async"
+								/>
+							</div>
+						</div>
+					}
+				}
+				@if (girando()) {
+					<!-- a dobra do papel que varre o card e o miolo no eixo -->
+					<div class="dobra" [style.top.px]="g.raio"></div>
+					<div class="miolo" [style.left.px]="g.raio" [style.top.px]="g.raio"><i></i><b></b></div>
+				}
+			</div>
+		</div>
+	} @else {
+		<!-- antes de medir (e no HTML do prerender): só a imagem de cima -->
+		<img class="estatica" [src]="img[0].src" alt="" [width]="img[0].width" [height]="img[0].height" decoding="async" />
+	}
+	<!-- descrição do que está na tela para leitores de tela -->
+	<p class="sr-only" aria-live="polite">{{ virada() ? img[1].alt : img[0].alt }}</p>
+</div>
+
+<!-- botão do giro: mostra para onde vai e tem a cor do modo de destino -->
+<button
+	type="button"
+	class="girar"
+	[class.girar--mania]="!virada()"
+	[class.girar--novo]="!usado()"
+	[disabled]="girando()"
+	(click)="alternar()"
+>
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" [class.gira]="girando()">
+		<path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" />
+	</svg>
+	<span>{{ virada() ? 'Voltar ao ' + rotulos()[0] : 'Ver o modo ' + rotulos()[1] }}</span>
+</button>

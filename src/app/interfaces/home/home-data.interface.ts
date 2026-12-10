@@ -23,7 +23,6 @@ export interface IHomeHero {
 	ctaCurriculo: string;
 	ficha: {
 		titulo: string;
-		subtitulo: string;
 		foto: IHomeImagem;
 		linhas: { chave: string; valor: string }[];
 		links: IHomeLink[];
@@ -51,8 +50,7 @@ export interface IHomeDestaque {
 	sintese: string;
 	texto: string;
 	selo: string;
-	arte: IHomeImagem;
-	logo: IHomeImagem;
+	artes: IHomeImagem[];
 	metricas: IHomeMetrica[];
 	decisoes: IHomeDecisao[];
 	minhaParte: string;

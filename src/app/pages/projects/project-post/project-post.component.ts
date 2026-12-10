@@ -1,3 +1,4 @@
+import { IconeRedeComponent } from '../../../components/icone-rede/icone-rede.component';
 import { isPlatformBrowser } from '@angular/common';
 import {
 	ChangeDetectionStrategy,
@@ -31,7 +32,7 @@ const IMAGE_WAIT_LIMIT_MS = 10000;
     templateUrl: './project-post.component.html',
     styleUrls: ['./project-post.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLink, ProjectGalleryModalComponent]
+    imports: [IconeRedeComponent, RouterLink, ProjectGalleryModalComponent]
 })
 export class ProjectPostComponent implements OnInit, OnDestroy {
 	project: IProjectItem | null = null;

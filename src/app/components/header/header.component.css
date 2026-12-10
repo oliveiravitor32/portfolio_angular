@@ -34,27 +34,10 @@
 }
 
 .marca__icone {
-	display: grid;
-	grid-template-columns: repeat(4, 4px);
-	gap: 3px;
-	height: 22px;
-	align-items: end;
-	flex: none;
-}
-
-.marca__icone i {
 	display: block;
-	width: 4px;
-	height: 100%;
-	background: var(--text);
-	border-radius: 1px;
-	opacity: 0.25;
-}
-
-.marca__icone i:nth-child(3) {
-	opacity: 1;
-	background: var(--accent);
-	height: 55%;
+	width: 32px;
+	height: 32px;
+	flex: none;
 }
 
 .marca__nome {

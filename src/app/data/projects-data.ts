@@ -4,7 +4,7 @@ import { IProjectsData } from '../interfaces/projects/projects-data.interface';
 export const ProjectsData: IProjectsData = {
 	projects: [
 		{
-			img_urls: ['assets/images/riffrush_personagens.webp'],
+			img_urls: ['assets/images/riffrush_rock.webp', 'assets/images/riffrush_mania.webp'],
 			title: 'RiffRush',
 			type: 'Jogo de ritmo multiplayer',
 			description:
@@ -46,7 +46,11 @@ export const ProjectsData: IProjectsData = {
 			og_image: 'assets/images/og/tcc.jpg',
 		},
 		{
-			img_urls: [],
+			img_urls: [
+				'assets/images/riftlytics_perfil.webp',
+				'assets/images/riftlytics_jogadores.webp',
+				'assets/images/riftlytics_matchup.webp',
+			],
 			title: 'Riftlytics',
 			type: 'App full stack com IA',
 			description:

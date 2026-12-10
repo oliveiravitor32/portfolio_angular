@@ -24,7 +24,7 @@ interface NotaCaindo {
 	trilho: number;
 }
 
-/* Trilhos de fundo, easter egg D F J K, barra de leitura e atalhos de teclado. */
+/* Trilhos de fundo, easter egg D F J K, e atalhos de teclado. */
 @Component({
 	selector: 'app-rails',
 	templateUrl: './rails.component.html',
@@ -42,7 +42,6 @@ export class RailsComponent {
 	readonly trilhos = [0, 1, 2, 3];
 	readonly acesos = signal<boolean[]>([false, false, false, false]);
 	readonly notas = signal<NotaCaindo[]>([]);
-	readonly progresso = signal(0);
 	readonly combo = signal(0);
 	readonly hudVisivel = signal(false);
 	readonly aviso = signal('');
@@ -66,27 +65,11 @@ export class RailsComponent {
 			reduz.addEventListener('change', aoMudarMovimento);
 			toque.addEventListener('change', aoMudarToque);
 
-			let pendente = false;
-			const aoRolar = () => {
-				if (pendente) return;
-				pendente = true;
-				requestAnimationFrame(() => {
-					const el = this.document.documentElement;
-					const total = el.scrollHeight - innerHeight;
-					this.progresso.set(total > 0 ? Math.min(1, scrollY / total) : 0);
-					pendente = false;
-				});
-			};
 			const aoTeclar = (e: KeyboardEvent) => this.teclar(e);
 
-			addEventListener('scroll', aoRolar, { passive: true });
-			addEventListener('resize', aoRolar, { passive: true });
 			addEventListener('keydown', aoTeclar);
-			aoRolar();
 
 			this.destroyRef.onDestroy(() => {
-				removeEventListener('scroll', aoRolar);
-				removeEventListener('resize', aoRolar);
 				removeEventListener('keydown', aoTeclar);
 				reduz.removeEventListener('change', aoMudarMovimento);
 				toque.removeEventListener('change', aoMudarToque);

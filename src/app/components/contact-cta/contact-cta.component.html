@@ -25,7 +25,7 @@
 		<p class="contato__aviso mono" role="status" aria-live="polite">{{ aviso() }}</p>
 		<div class="contato__redes">
 			@for (r of c.redes; track r.url) {
-				<a class="link-seta" [href]="r.url" target="_blank" rel="noopener">{{ r.label }}<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+				<a class="link-seta" [href]="r.url" target="_blank" rel="noopener"><app-icone-rede [url]="r.url" />{{ r.label }}<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
 			}
 		</div>
 	</div>

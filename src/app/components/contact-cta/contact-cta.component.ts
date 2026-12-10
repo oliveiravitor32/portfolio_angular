@@ -1,10 +1,12 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { IHomeData } from '../../interfaces/home/home-data.interface';
+import { IconeRedeComponent } from '../icone-rede/icone-rede.component';
 
 @Component({
 	selector: 'app-contact-cta',
 	templateUrl: './contact-cta.component.html',
+	imports: [IconeRedeComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactCtaComponent {

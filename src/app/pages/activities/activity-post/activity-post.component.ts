@@ -1,3 +1,4 @@
+import { IconeRedeComponent } from '../../../components/icone-rede/icone-rede.component';
 import { isPlatformBrowser } from '@angular/common';
 import {
 	ChangeDetectionStrategy,
@@ -25,7 +26,7 @@ import { ProjectGalleryModalComponent } from '../../../components/project-galler
     templateUrl: './activity-post.component.html',
     styleUrls: ['./activity-post.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLink, ProjectGalleryModalComponent]
+    imports: [IconeRedeComponent, RouterLink, ProjectGalleryModalComponent]
 })
 export class ActivityPostComponent
 	implements OnInit, OnDestroy

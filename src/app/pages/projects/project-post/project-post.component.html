@@ -28,7 +28,7 @@
               [href]="project.code_url"
               target="_blank"
               rel="noopener noreferrer"
-              >Código</a
+              ><app-icone-rede [url]="project.code_url" />Código</a
               >
           }
             @if (project.demo_url) {
@@ -37,7 +37,7 @@
                 [href]="project.demo_url"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Demo</a
+                ><app-icone-rede [url]="project.demo_url" />Demo</a
                 >
               }
               @if (project.case_study_slug) {
@@ -91,7 +91,7 @@
                   <p>Não consegui carregar o README do GitHub agora.</p>
                   <p>{{ project.description }}</p>
                   <a [href]="project.code_url" target="_blank" rel="noopener noreferrer"
-                    >Ver o repositório no GitHub</a
+                    ><app-icone-rede [url]="project.code_url" />Ver o repositório no GitHub</a
                     >
                   </div>
                 }
@@ -106,7 +106,7 @@
                   <footer class="project__source">
                     Conteúdo do
                     <a [href]="readme.sourceUrl" target="_blank" rel="noopener noreferrer"
-                      >README.md</a
+                      ><app-icone-rede [url]="readme.sourceUrl" />README.md</a
                       >
                       no GitHub, atualizado junto com o repositório.
                     </footer>

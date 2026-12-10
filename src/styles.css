@@ -620,7 +620,8 @@ app-contact-cta {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: var(--s-7);
-	align-items: end;
+	/* texto e ficha centralizados na altura um do outro */
+	align-items: center;
 }
 .selo {
 	display: inline-flex;
@@ -704,31 +705,19 @@ app-contact-cta {
 .perfil__barra span {
 	margin-left: var(--s-2);
 }
-.perfil__cab {
-	display: flex;
-	gap: var(--s-4);
-	align-items: center;
-	padding: var(--s-5) var(--s-5) var(--s-4);
-}
-.perfil__cab img {
-	width: 72px;
-	height: 72px;
-	border-radius: var(--raio);
+/* foto grande no topo da ficha, como um card de personagem */
+.perfil__foto {
+	display: block;
+	width: calc(100% - 2 * var(--s-5));
+	margin: var(--s-5) var(--s-5) 0;
+	aspect-ratio: 1 / 1;
 	object-fit: cover;
+	object-position: 50% 15%;
 	border: 1px solid var(--line);
-	flex: none;
-}
-.perfil__nome {
-	font-weight: 600;
-	font-size: var(--t-lg);
-	line-height: 1.3;
-}
-.perfil__sub {
-	color: var(--muted);
-	margin-top: 2px;
+	border-radius: var(--raio);
 }
 .kv {
-	padding: 0 var(--s-5) var(--s-5);
+	padding: var(--s-3) var(--s-5) var(--s-5);
 	font-size: var(--t-sm);
 }
 .kv div {
@@ -812,46 +801,15 @@ app-contact-cta {
 	background: var(--stage);
 	color: var(--stage-text);
 }
-.palco__arte {
-	display: block;
-	width: 100%;
-	aspect-ratio: 15 / 7;
-	object-fit: cover;
-}
-.palco__trilhos {
-	position: absolute;
-	inset: 0;
-	display: grid;
-	grid-template-columns: repeat(5, 1fr);
-	pointer-events: none;
-}
-.palco__trilhos span {
-	border-left: 1px solid rgba(255, 255, 255, 0.06);
-}
-.palco__hit {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 18%;
-	height: 2px;
-	background: hsl(225deg 100% 75% / 0.55);
-}
 .palco__selo {
 	position: absolute;
 	left: var(--s-3);
-	top: var(--s-3);
+	bottom: var(--s-3);
 	color: var(--stage-text);
 	background: rgba(17, 16, 20, 0.78);
 	border: 1px solid rgba(255, 255, 255, 0.14);
 	border-radius: 4px;
 	padding: 5px 8px;
-}
-.palco__logo {
-	position: absolute;
-	right: var(--s-3);
-	bottom: var(--s-3);
-	width: 64px;
-	border-radius: var(--raio);
 }
 .destaque__corpo {
 	padding: var(--s-6) var(--s-5);
@@ -1252,14 +1210,9 @@ app-contact-page app-contact-cta {
 	.metrica:first-child {
 		border-left: 0;
 	}
-	.palco__logo {
-		width: 92px;
-		right: var(--s-4);
-		bottom: var(--s-4);
-	}
 	.palco__selo {
 		left: var(--s-4);
-		top: var(--s-4);
+		bottom: var(--s-4);
 	}
 	.exp {
 		grid-template-columns: 3fr 9fr;
@@ -1276,10 +1229,6 @@ app-contact-page app-contact-cta {
 	}
 	.cards {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-	.palco__arte {
-		aspect-ratio: 1500 / 560;
-		object-position: 50% 45%;
 	}
 	.destaque__corpo {
 		padding: var(--s-7) var(--s-6);

@@ -78,7 +78,7 @@
                       [href]="$any(block).url"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >{{ $any(block).label }}</a
+                      ><app-icone-rede [url]="$any(block).url" />{{ $any(block).label }}</a
                       >
                     </p>
                   }
@@ -103,7 +103,7 @@
                           [href]="person.url"
                           target="_blank"
                           rel="noopener noreferrer"
-                          >{{ person.name }}</a
+                          ><app-icone-rede [url]="person.url" />{{ person.name }}</a
                           >
                           @if (person.role) {
                             <span class="post__person-role">{{
@@ -126,7 +126,7 @@
                   [href]="link.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >
+                  ><app-icone-rede [url]="link.url" />
                   {{ link.label }}
                   <svg class="post__link-icon" aria-hidden="true">
                     <use

@@ -14,12 +14,11 @@ export const HomeData: IHomeData = {
 		ctaCurriculo: 'Baixar currículo',
 		ficha: {
 			titulo: 'perfil.md',
-			subtitulo: 'full stack',
 			foto: {
 				src: 'assets/images/profile.webp',
 				alt: 'Foto de Vitor Santos',
-				width: 72,
-				height: 72,
+				width: 800,
+				height: 1000,
 			},
 			linhas: [
 				{ chave: 'agora', valor: 'estágio dev full stack na ControlXRM' },
@@ -41,7 +40,7 @@ export const HomeData: IHomeData = {
 	],
 	projetos: {
 		secao: {
-			faixa: 'Faixa 01 · Projetos',
+			faixa: 'Projetos',
 			titulo: 'Projetos em destaque',
 			texto: 'Cada projeto mostra o problema, a minha parte e como verifiquei que funciona.',
 		},
@@ -51,18 +50,20 @@ export const HomeData: IHomeData = {
 			sintese: 'Um jogo de ritmo que virou laboratório de sistemas em tempo real.',
 			texto: 'Jogo de ritmo multiplayer para até 4 pessoas, na rede local ou online, com o celular como controle. Roda como app desktop, no navegador e no celular.',
 			selo: 'No ar · open source · equipe de 4',
-			arte: {
-				src: 'assets/images/riffrush_personagens.webp',
-				alt: 'Arte dos personagens jogáveis do RiffRush em poses de dança, sobre fundo escuro',
-				width: 1500,
-				height: 700,
-			},
-			logo: {
-				src: 'assets/images/riffrush_logo.webp',
-				alt: '',
-				width: 320,
-				height: 200,
-			},
+			artes: [
+				{
+					src: 'assets/images/riffrush_rock.webp',
+					alt: 'Menu principal do RiffRush Rock, com o tema vermelho e o palco ao fundo',
+					width: 1918,
+					height: 920,
+				},
+				{
+					src: 'assets/images/riffrush_mania.webp',
+					alt: 'Menu principal do RiffRush Mania, com o tema rosa e as pistas de notas ao fundo',
+					width: 1918,
+					height: 920,
+				},
+			],
 			metricas: [
 				{ valor: '1.100+', rotulo: 'testes automatizados' },
 				{ valor: '100+', rotulo: 'jogadores simultâneos' },
@@ -152,7 +153,7 @@ export const HomeData: IHomeData = {
 		tambem: 'Kanban Insights, The Fallen Piolin, Organizador de Arquivos e os projetos de curso arquivados.',
 	},
 	experiencia: {
-		secao: { faixa: 'Faixa 02 · Experiência', titulo: 'Experiência' },
+		secao: { faixa: 'Experiência', titulo: 'Experiência' },
 		empresa: 'ControlXRM',
 		cargo: 'Estágio full stack',
 		periodo: 'abr/2026 – hoje',
@@ -172,18 +173,18 @@ export const HomeData: IHomeData = {
 		formacao: 'Ciência da Computação · UNIP · formando em dez/2026',
 	},
 	atividades: {
-		secao: { faixa: 'Faixa 03 · Atividades', titulo: 'Atividades' },
+		secao: { faixa: 'Atividades', titulo: 'Atividades' },
 		link: { label: 'Ver todas as atividades', url: '/atividades', interno: true },
 	},
 	sobreMim: [
-		'Sou o Vitor, desenvolvedor full stack e estudante de Ciência da Computação na UNIP, com formatura em dezembro de 2026.',
-		'Desde abril de 2026 faço estágio full stack na ControlXRM. Lá evoluo o SaaS B2B usado por operadores de aeroportos e shoppings (C#, .NET, Razor e SQL Server) e faço parte do time que constrói do zero um novo produto com API em .NET e front-end em React.',
-		'Fora do trabalho, gosto de projetos que me tiram da zona de conforto: o RiffRush, jogo de ritmo multiplayer em Rust/WASM feito em equipe, com mais de 1.100 testes; o TCC de iluminação pública adaptativa com ESP32 e MQTT; e ferramentas como o Riftlytics e o leitor de PDF customizável.',
-		'Procuro uma vaga júnior onde eu possa continuar entregando produto de ponta a ponta, com especificação clara, testes e atenção a quem usa.',
+		'Sou desenvolvedor full stack e me formo em Ciência da Computação pela UNIP em dezembro de 2026.',
+		'Desenvolvo sistemas web em produção com C#, .NET, React e SQL Server, com experiência também em Angular e Spring Boot.',
+		'Fora do trabalho, construí um jogo de ritmo multiplayer em tempo real, com motor em Rust/WebAssembly e mais de 1.100 testes, e um sistema IoT de iluminação pública com ESP32 e MQTT (meu TCC), além de ferramentas com IA, apps desktop e outros projetos web.',
+		'Busco uma vaga júnior full stack.',
 	],
 	contato: {
 		secao: {
-			faixa: 'Faixa final · Contato',
+			faixa: 'Contato',
 			titulo: 'Tem uma vaga ou um projeto em .NET e React?',
 			texto: 'Mande uma mensagem e eu explico qualquer projeto desta página em detalhe.',
 		},

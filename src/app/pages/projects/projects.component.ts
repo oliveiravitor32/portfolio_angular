@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ProjectGalleryModalComponent } from 'src/app/components/project-gallery-modal/project-gallery-modal.component';
 import { IProjectItem } from 'src/app/interfaces/projects/project-item.interface';
 import { DataService } from 'src/app/services/data.service';
+import { IconeRedeComponent } from '../../components/icone-rede/icone-rede.component';
 
 interface ISetlistRow {
 	slug: string;
@@ -14,7 +15,7 @@ interface ISetlistRow {
 	templateUrl: './projects.component.html',
 	styleUrls: ['./projects.component.css'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [RouterLink, ProjectGalleryModalComponent],
+	imports: [IconeRedeComponent, RouterLink, ProjectGalleryModalComponent],
 })
 export class ProjectsComponent {
 	readonly stacks: string[];

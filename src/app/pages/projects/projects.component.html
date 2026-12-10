@@ -133,7 +133,7 @@
 								target="_blank"
 								rel="noopener noreferrer"
 								[attr.aria-label]="'Demo de ' + row.project.title + ' (abre em nova aba)'"
-								>Demo ↗</a
+								><app-icone-rede [url]="row.project.demo_url" />Demo ↗</a
 							>
 						</li>
 					}
@@ -145,7 +145,7 @@
 							target="_blank"
 							rel="noopener noreferrer"
 							[attr.aria-label]="'Código de ' + row.project.title + ' (abre em nova aba)'"
-							>Código ↗</a
+							><app-icone-rede [url]="row.project.code_url" />Código ↗</a
 						>
 					</li>
 					}

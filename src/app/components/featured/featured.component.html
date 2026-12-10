@@ -10,11 +10,9 @@
 
 		<article class="destaque" id="p-riffrush" aria-labelledby="h-rr">
 			<div class="palco">
-				<img class="palco__arte" [src]="d.arte.src" [alt]="d.arte.alt" [width]="d.arte.width" [height]="d.arte.height" loading="lazy" decoding="async">
-				<div class="palco__trilhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-				<div class="palco__hit" aria-hidden="true"></div>
+				<!-- os dois modos do RiffRush: começa no Rock e gira para o Mania, como no jogo -->
+				<app-volvelle [imagens]="d.artes" [rotulos]="['Rock', 'Mania']" />
 				<span class="palco__selo mono">{{ d.selo }}</span>
-				<img class="palco__logo" [src]="d.logo.src" alt="" [width]="d.logo.width" [height]="d.logo.height" loading="lazy" decoding="async">
 			</div>
 			<div class="destaque__corpo">
 				<div class="destaque__a">
@@ -25,7 +23,7 @@
 					<p class="destaque__parte"><b>Minha parte:</b> {{ d.minhaParte }}</p>
 					<div class="links">
 						@for (l of d.links; track l.url; let i = $index) {
-							<a class="btn btn--sm" [class.btn--prim]="i === 0" [class.btn--sec]="i > 0" [href]="l.url" target="_blank" rel="noopener">{{ l.label }}<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+							<a class="btn btn--sm" [class.btn--prim]="i === 0" [class.btn--sec]="i > 0" [href]="l.url" target="_blank" rel="noopener"><app-icone-rede [url]="l.url" />{{ l.label }}<span class="sr-only"> (abre em nova aba)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
 						}
 						<a class="btn btn--fantasma btn--sm" [routerLink]="d.estudoDeCaso.url">{{ d.estudoDeCaso.label }} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 					</div>
@@ -76,7 +74,7 @@
 								@if (l.interno) {
 									<a class="link-seta" [routerLink]="l.url">{{ l.label }}<span class="sr-only"> de {{ c.titulo }}</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 								} @else {
-									<a class="link-seta" [href]="l.url" target="_blank" rel="noopener">{{ l.label }}<span class="sr-only"> de {{ c.titulo }}, abre em nova aba</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+									<a class="link-seta" [href]="l.url" target="_blank" rel="noopener"><app-icone-rede [url]="l.url" />{{ l.label }}<span class="sr-only"> de {{ c.titulo }}, abre em nova aba</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
 								}
 							}
 						</div>

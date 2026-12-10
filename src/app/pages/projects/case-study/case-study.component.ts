@@ -1,3 +1,4 @@
+import { IconeRedeComponent } from '../../../components/icone-rede/icone-rede.component';
 import { isPlatformBrowser } from '@angular/common';
 import {
 	AfterViewChecked,
@@ -32,7 +33,7 @@ interface ITocItem {
 	templateUrl: './case-study.component.html',
 	styleUrls: ['./case-study.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	imports: [RouterLink],
+	imports: [IconeRedeComponent, RouterLink],
 })
 export class CaseStudyComponent implements OnInit, AfterViewChecked, OnDestroy {
 	readonly toc: ITocItem[] = [
